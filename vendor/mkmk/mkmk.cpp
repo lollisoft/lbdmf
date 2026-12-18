@@ -12,11 +12,14 @@
 /*...sRevision history:0:*/
 /**************************************************************
  * $Locker:  $
- * $Revision: 1.114.2.41 $
+ * $Revision: 1.114.2.42 $
  * $Name:  $
- * $Id: mkmk.cpp,v 1.114.2.41 2025/10/26 15:23:31 lothar Exp $
+ * $Id: mkmk.cpp,v 1.114.2.42 2026/12/18 15:03:37 lothar Exp $
  *
  * $Log: mkmk.cpp,v $
+ * Revision 1.114.2.42  2026/12/18 15:03:37  lothar
+ * Commented out a probably long hidden error on Mac OS X Leopard since adding new install_name_tool feature. Let see what happens on other newer Mac OS X versions
+ *
  * Revision 1.114.2.41  2025/10/26 15:23:31  lothar
  * Adapted makefile creation for mac(relative path's)
  *
@@ -2592,7 +2595,7 @@ void write_framework_Target(char* modulename) {
   printf("\t\tchmod +x mkLinks.sh\n");
   printf("\t\t./mkLinks.sh");
   printf("\t\trm mkLinks.sh\n");
-  printf("\t\tinstall_name_tool -add_rpath ~/Library/Frameworks %s.framework/Versions/A/%s\n", modulename, modulename);
+  //printf("\t\tinstall_name_tool -add_rpath ~/Library/Frameworks %s.framework/Versions/A/%s\n", modulename, modulename);
 
 
 #undef UNIX
@@ -2712,7 +2715,7 @@ void ShowHelp(int argc, char *argv[])
 
   fprintf(stderr, "Enhanced by Lothar Behrens (lothar.behrens@lollisoft.de)\n\n");
 
-  fprintf(stderr, "MKMK: makefile generator $Revision: 1.114.2.41 $\n");
+  fprintf(stderr, "MKMK: makefile generator $Revision: 1.114.2.42 $\n");
   fprintf(stderr, "Usage: MKMK lib|exe|dll|so modulname includepath,[includepath,...] file1 [file2 file3...]\n");
 
   fprintf(stderr, "Your parameters are: ");
