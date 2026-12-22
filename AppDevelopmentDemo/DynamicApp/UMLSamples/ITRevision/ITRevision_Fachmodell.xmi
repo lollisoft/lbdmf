@@ -2,6 +2,9 @@
 <xmi:XMI xmlns:lbDMF="http:///schemas/lbDMF/1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmi:version="2.1">
   <xmi:Documentation exporter="Bouml" exporterVersion="5.1" />
   <uml:Model xmi:type="uml:Model" xmi:id="ITREV_MODEL" name="ITRevision_Fachmodell">
+    <profileApplication xmi:type="uml:ProfileApplication" xmi:id="ITREV_LBDMF_PROFILE_APPLICATION">
+      <appliedProfile xmi:idref="ITREV_LBDMF_PROFILE" />
+    </profileApplication>
     <packagedElement xmi:type="uml:Package" xmi:id="ITREV_PACKAGE" name="IT-Revision">
       <packagedElement xmi:type="uml:Class" xmi:id="C_PLAN" name="Pruefungsplan" visibility="public">
         <xmi:Extension extender="Bouml">
@@ -1094,6 +1097,100 @@
       <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_C_ACTION" client="C_ACTION" supplier="TAB_C_ACTION" />
       <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_C_FOLLOWUP" client="C_FOLLOWUP" supplier="TAB_C_FOLLOWUP" />
       <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_C_REPORT" client="C_REPORT" supplier="TAB_C_REPORT" />
+    </packagedElement>
+    <packagedElement xmi:type="uml:Profile" xmi:id="ITREV_LBDMF_PROFILE" name="lbDMF" metamodelReference="ITREV_LBDMF_METAMODEL_IMPORT">
+      <xmi:Extension extender="Bouml">
+        <stereotype name="profile" />
+        <taggedValue tag="xmiId" value="lbDMF_Profile" />
+        <taggedValue tag="metamodelReference" value="http://schema.omg.org/spec/UML/2.1/uml.xml" />
+      </xmi:Extension>
+      <packageImport xmi:type="uml:PackageImport" xmi:id="ITREV_LBDMF_METAMODEL_IMPORT">
+        <importedPackage xmi:type="uml:Model" href="http://schema.omg.org/spec/UML/2.1/uml.xml#1" />
+      </packageImport>
+      <packagedElement xmi:type="uml:Stereotype" xmi:id="ITREV_STEREOTYPE_MASTERDETAIL_ACTION" name="masterdetail_action" visibility="package" isAbstract="false">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="stereotype" />
+          <taggedValue tag="stereotypeSetParameters" value="" />
+          <taggedValue tag="xmiId" value="masterdetail_action_ID" />
+          <taggedValue tag="stereotypeCheckParameters" value="" />
+          <taggedValue tag="stereotypeApplyOn" value="Relation" />
+          <taggedValue tag="stereotypeSet" value="" />
+          <taggedValue tag="stereotypeExtension" value="http://schema.omg.org/spec/UML/2.1/uml.xml#Element" />
+          <taggedValue tag="stereotypeCheck" value="" />
+        </xmi:Extension>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ITREV_MASTERDETAIL_SOURCECOLUMN" name="sourcecolumn" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ITREV_MASTERDETAIL_BASE_ELEMENT" name="base_Element" association="ITREV_MASTERDETAIL_EXTENSION">
+          <type xmi:type="uml:Class" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Element" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Extension" xmi:id="ITREV_MASTERDETAIL_EXTENSION" name="A_Element_masterdetail_action" memberEnd="ITREV_MASTERDETAIL_BASE_ELEMENT">
+        <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="ITREV_MASTERDETAIL_EXTENSION_END" name="extension_masterdetail_action" type="ITREV_MASTERDETAIL_BASE_ELEMENT" aggregation="composite" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Stereotype" xmi:id="ITREV_STEREOTYPE_FK" name="fk" visibility="package" isAbstract="false">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="stereotype" />
+          <taggedValue tag="stereotypeSetParameters" value="" />
+          <taggedValue tag="xmiId" value="fk_ID" />
+          <taggedValue tag="stereotypeCheckParameters" value="" />
+          <taggedValue tag="stereotypeApplyOn" value="Attribute" />
+          <taggedValue tag="stereotypeSet" value="" />
+          <taggedValue tag="stereotypeExtension" value="http://schema.omg.org/spec/UML/2.1/uml.xml#Element" />
+          <taggedValue tag="stereotypeCheck" value="" />
+        </xmi:Extension>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ITREV_FK_BASE_ELEMENT" name="base_Element" association="ITREV_FK_EXTENSION">
+          <type xmi:type="uml:Class" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Element" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Extension" xmi:id="ITREV_FK_EXTENSION" name="A_Element_fk" memberEnd="ITREV_FK_BASE_ELEMENT">
+        <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="ITREV_FK_EXTENSION_END" name="extension_fk" type="ITREV_FK_BASE_ELEMENT" aggregation="composite" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Stereotype" xmi:id="ITREV_STEREOTYPE_PK" name="pk" visibility="package" isAbstract="false">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="stereotype" />
+          <taggedValue tag="stereotypeSetParameters" value="" />
+          <taggedValue tag="xmiId" value="pk_ID" />
+          <taggedValue tag="stereotypeCheckParameters" value="" />
+          <taggedValue tag="stereotypeApplyOn" value="Attribute" />
+          <taggedValue tag="stereotypeSet" value="" />
+          <taggedValue tag="stereotypeExtension" value="http://schema.omg.org/spec/UML/2.1/uml.xml#Element" />
+          <taggedValue tag="stereotypeCheck" value="" />
+        </xmi:Extension>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ITREV_PK_BASE_ELEMENT" name="base_Element" association="ITREV_PK_EXTENSION">
+          <type xmi:type="uml:Class" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Element" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Extension" xmi:id="ITREV_PK_EXTENSION" name="A_Element_pk" memberEnd="ITREV_PK_BASE_ELEMENT">
+        <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="ITREV_PK_EXTENSION_END" name="extension_pk" type="ITREV_PK_BASE_ELEMENT" aggregation="composite" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Stereotype" xmi:id="ITREV_STEREOTYPE_RELATIONSHIP" name="relationship" visibility="package" isAbstract="false">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="stereotype" />
+          <taggedValue tag="stereotypeSetParameters" value="" />
+          <taggedValue tag="xmiId" value="relationship_ID" />
+          <taggedValue tag="stereotypeCheckParameters" value="" />
+          <taggedValue tag="stereotypeApplyOn" value="Relation" />
+          <taggedValue tag="stereotypeSet" value="" />
+          <taggedValue tag="stereotypeExtension" value="http://schema.omg.org/spec/UML/2.1/uml.xml#Element" />
+          <taggedValue tag="stereotypeCheck" value="" />
+        </xmi:Extension>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ITREV_RELATIONSHIP_SOURCECOLUMN" name="sourcecolumn" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ITREV_RELATIONSHIP_TABLE" name="table" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ITREV_RELATIONSHIP_ORDER" name="order" visibility="private">
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="ITREV_RELATIONSHIP_BASE_ELEMENT" name="base_Element" association="ITREV_RELATIONSHIP_EXTENSION">
+          <type xmi:type="uml:Class" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Element" />
+        </ownedAttribute>
+      </packagedElement>
+      <packagedElement xmi:type="uml:Extension" xmi:id="ITREV_RELATIONSHIP_EXTENSION" name="A_Element_relationship" memberEnd="ITREV_RELATIONSHIP_BASE_ELEMENT">
+        <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="ITREV_RELATIONSHIP_EXTENSION_END" name="extension_relationship" type="ITREV_RELATIONSHIP_BASE_ELEMENT" aggregation="composite" />
+      </packagedElement>
     </packagedElement>
   </uml:Model>
   <lbDMF:form xmi:id="ST_FORM_C_PLAN" toolbarimagefile="" base_Element="C_PLAN" />
