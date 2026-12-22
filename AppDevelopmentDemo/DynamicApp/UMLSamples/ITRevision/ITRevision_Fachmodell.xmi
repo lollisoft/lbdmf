@@ -1,349 +1,1173 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
-  <xmi:Documentation exporter="Bouml" exporterVersion="5.1"/>
+<?xml version='1.0' encoding='UTF-8'?>
+<xmi:XMI xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmi:version="2.1">
+  <xmi:Documentation exporter="Bouml" exporterVersion="5.1" />
   <uml:Model xmi:type="uml:Model" xmi:id="ITREV_MODEL" name="ITRevision_Fachmodell">
     <packagedElement xmi:type="uml:Package" xmi:id="ITREV_PACKAGE" name="IT-Revision">
       <packagedElement xmi:type="uml:Class" xmi:id="C_PLAN" name="Pruefungsplan" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_PLAN_JAHR" name="Planjahr" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_PLAN_STATUS" name="Freigabestatus" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_PLAN_ASSIGNMENTS" name="Pruefungsauftraege" visibility="public" association="AS_PLAN_ASSIGNMENTS">
-          <type xmi:type="uml:Class" xmi:idref="C_ASSIGNMENT"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_PLAN_ASSIGNMENTS" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_PLAN_ASSIGNMENTS" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_ASSIGNMENT" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_PLAN_ASSIGNMENTS" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_PLAN_ASSIGNMENTS" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Planjahr" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_ASSIGNMENT" name="Pruefungsauftrag" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_ASSIGNMENT_NUMBER" name="Auftragsnummer" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_ASSIGNMENT_TITLE" name="Titel" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_ASSIGNMENT_REASON" name="Pruefungsanlass" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_ASSIGNMENT_STATUS" name="Status" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_ASSIGNMENT_LEAD" name="Pruefungsleitung" visibility="public" association="AS_ASSIGNMENT_LEAD">
-          <type xmi:type="uml:Class" xmi:idref="C_AUDITOR"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ASSIGNMENT_LEAD" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ASSIGNMENT_LEAD" value="1"/>
+          <type xmi:type="uml:Class" xmi:idref="C_AUDITOR" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ASSIGNMENT_LEAD" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ASSIGNMENT_LEAD" value="1" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Auftragsnummer" />
+          </xmi:Extension>
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_ASSIGNMENT_SCOPES" name="Pruefungsbereiche" visibility="public" association="AS_ASSIGNMENT_SCOPES">
-          <type xmi:type="uml:Class" xmi:idref="C_SCOPE"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ASSIGNMENT_SCOPES" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ASSIGNMENT_SCOPES" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_SCOPE" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ASSIGNMENT_SCOPES" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ASSIGNMENT_SCOPES" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Auftragsnummer" />
+          </xmi:Extension>
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_ASSIGNMENT_PROCEDURES" name="Pruefungshandlungen" visibility="public" association="AS_ASSIGNMENT_PROCEDURES">
-          <type xmi:type="uml:Class" xmi:idref="C_PROCEDURE"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ASSIGNMENT_PROCEDURES" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ASSIGNMENT_PROCEDURES" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_PROCEDURE" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ASSIGNMENT_PROCEDURES" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ASSIGNMENT_PROCEDURES" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Auftragsnummer" />
+          </xmi:Extension>
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_ASSIGNMENT_REPORT" name="Pruefungsbericht" visibility="public" association="AS_ASSIGNMENT_REPORT">
-          <type xmi:type="uml:Class" xmi:idref="C_REPORT"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ASSIGNMENT_REPORT" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ASSIGNMENT_REPORT" value="1"/>
+          <type xmi:type="uml:Class" xmi:idref="C_REPORT" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ASSIGNMENT_REPORT" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ASSIGNMENT_REPORT" value="1" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Auftragsnummer" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_AUDITOR" name="Pruefer" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_AUDITOR_NAME" name="Name" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_AUDITOR_ROLE" name="Rolle" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_AUDITOR_INDEPENDENT" name="Unabhaengigkeit bestaetigt" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Boolean"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Boolean" />
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_SCOPE" name="Pruefungsbereich" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_SCOPE_NAME" name="Bezeichnung" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_SCOPE_IMPORTANCE" name="Wesentlichkeit" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_SCOPE_OBJECTIVES" name="Pruefungsziele" visibility="public" association="AS_SCOPE_OBJECTIVES">
-          <type xmi:type="uml:Class" xmi:idref="C_OBJECTIVE"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_SCOPE_OBJECTIVES" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_SCOPE_OBJECTIVES" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_OBJECTIVE" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_SCOPE_OBJECTIVES" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_SCOPE_OBJECTIVES" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Bezeichnung" />
+          </xmi:Extension>
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_SCOPE_PROCESSES" name="IT-Prozesse" visibility="public" association="AS_SCOPE_PROCESSES">
-          <type xmi:type="uml:Class" xmi:idref="C_PROCESS"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_SCOPE_PROCESSES" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_SCOPE_PROCESSES" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_PROCESS" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_SCOPE_PROCESSES" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_SCOPE_PROCESSES" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Bezeichnung" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_OBJECTIVE" name="Pruefungsziel" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_OBJECTIVE_DESCRIPTION" name="Beschreibung" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_OBJECTIVE_PRIORITY" name="Prioritaet" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_OBJECTIVE_RISKS" name="Risikobewertungen" visibility="public" association="AS_OBJECTIVE_RISKS">
-          <type xmi:type="uml:Class" xmi:idref="C_RISK"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_OBJECTIVE_RISKS" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_OBJECTIVE_RISKS" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_RISK" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_OBJECTIVE_RISKS" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_OBJECTIVE_RISKS" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Beschreibung" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_RISK" name="IT-Risiko" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_RISK_DESCRIPTION" name="Beschreibung" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_RISK_LIKELIHOOD" name="Eintrittswahrscheinlichkeit" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_RISK_IMPACT" name="Auswirkung" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_RISK_CONTROLS" name="IT-Kontrollen" visibility="public" association="AS_RISK_CONTROLS">
-          <type xmi:type="uml:Class" xmi:idref="C_CONTROL"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_RISK_CONTROLS" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_RISK_CONTROLS" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_CONTROL" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_RISK_CONTROLS" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_RISK_CONTROLS" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Beschreibung" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_PROCESS" name="IT-Prozess" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_PROCESS_NAME" name="Name" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_PROCESS_OWNER" name="Prozessverantwortlicher" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_CONTROL" name="IT-Kontrolle" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_CONTROL_OBJECTIVE" name="Kontrollziel" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_CONTROL_FREQUENCY" name="Frequenz" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_CONTROL_TYPE" name="Manuell oder automatisiert" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_PROCEDURE" name="Pruefungshandlung" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_PROCEDURE_NAME" name="Bezeichnung" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_PROCEDURE_METHOD" name="Pruefmethode" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_PROCEDURE_SAMPLE" name="Stichprobenumfang" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_PROCEDURE_CONTROLS" name="gepruefte Kontrollen" visibility="public" association="AS_PROCEDURE_CONTROLS">
-          <type xmi:type="uml:Class" xmi:idref="C_CONTROL"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_PROCEDURE_CONTROLS" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_PROCEDURE_CONTROLS" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_CONTROL" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_PROCEDURE_CONTROLS" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_PROCEDURE_CONTROLS" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Bezeichnung" />
+          </xmi:Extension>
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_PROCEDURE_RESULTS" name="Pruefungsergebnisse" visibility="public" association="AS_PROCEDURE_RESULTS">
-          <type xmi:type="uml:Class" xmi:idref="C_RESULT"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_PROCEDURE_RESULTS" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_PROCEDURE_RESULTS" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_RESULT" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_PROCEDURE_RESULTS" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_PROCEDURE_RESULTS" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Bezeichnung" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_RESULT" name="Pruefungsergebnis" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_RESULT_STATUS" name="Ergebnisstatus" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_RESULT_CONCLUSION" name="Schlussfolgerung" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_RESULT_EVIDENCE" name="Nachweise" visibility="public" association="AS_RESULT_EVIDENCE">
-          <type xmi:type="uml:Class" xmi:idref="C_EVIDENCE"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_RESULT_EVIDENCE" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_RESULT_EVIDENCE" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_EVIDENCE" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_RESULT_EVIDENCE" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_RESULT_EVIDENCE" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Ergebnisstatus" />
+          </xmi:Extension>
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_RESULT_FINDING" name="Feststellung" visibility="public" association="AS_RESULT_FINDING">
-          <type xmi:type="uml:Class" xmi:idref="C_FINDING"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_RESULT_FINDING" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_RESULT_FINDING" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_FINDING" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_RESULT_FINDING" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_RESULT_FINDING" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Ergebnisstatus" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_EVIDENCE" name="Pruefungsnachweis" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_EVIDENCE_TYPE" name="Nachweisart" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_EVIDENCE_REFERENCE" name="Fundstelle oder Referenz" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_EVIDENCE_DATE" name="ErfasstAm" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_FINDING" name="Feststellung" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_FINDING_TITLE" name="Titel" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_FINDING_FACTS" name="Sachverhalt" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_FINDING_RATING" name="Risikoeinstufung" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_FINDING_ACTION" name="Massnahmenplan" visibility="public" association="AS_FINDING_ACTION">
-          <type xmi:type="uml:Class" xmi:idref="C_ACTION"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_FINDING_ACTION" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_FINDING_ACTION" value="1"/>
+          <type xmi:type="uml:Class" xmi:idref="C_ACTION" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_FINDING_ACTION" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_FINDING_ACTION" value="1" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Titel" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_ACTION" name="Massnahmenplan" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_ACTION_OWNER" name="Massnahmenverantwortlicher" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_ACTION_DUE" name="Zieltermin" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_ACTION_STATUS" name="Umsetzungsstatus" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="R_ACTION_FOLLOWUP" name="Nachpruefungen" visibility="public" association="AS_ACTION_FOLLOWUP">
-          <type xmi:type="uml:Class" xmi:idref="C_FOLLOWUP"/>
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ACTION_FOLLOWUP" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ACTION_FOLLOWUP" value="*"/>
+          <type xmi:type="uml:Class" xmi:idref="C_FOLLOWUP" />
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="ML_ACTION_FOLLOWUP" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="MU_ACTION_FOLLOWUP" value="*" />
+          <xmi:Extension extender="Bouml">
+            <stereotype name="lbDMF:masterdetail_action" />
+            <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Massnahmenverantwortlicher" />
+          </xmi:Extension>
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_FOLLOWUP" name="Nachpruefung" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_FOLLOWUP_DATE" name="Pruefdatum" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_FOLLOWUP_EFFECTIVE" name="Wirksamkeit bestaetigt" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Boolean"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Boolean" />
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="C_REPORT" name="Pruefungsbericht" visibility="public">
+        <xmi:Extension extender="Bouml">
+          <stereotype name="form" />
+          <taggedValue tag="lbDMF:toolbarimagefile" value="" />
+        </xmi:Extension>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_REPORT_TITLE" name="Titel" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="A_REPORT_STATUS" name="Freigabestatus" visibility="private">
-          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String"/>
+          <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
         </ownedAttribute>
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_PLAN_ASSIGNMENTS" name="plant">
-        <memberEnd xmi:idref="R_PLAN_ASSIGNMENTS"/>
+        <memberEnd xmi:idref="R_PLAN_ASSIGNMENTS" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_PLAN_ASSIGNMENTS" association="AS_PLAN_ASSIGNMENTS" type="C_PLAN" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_PLAN_ASSIGNMENTS" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_PLAN_ASSIGNMENTS" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_PLAN_ASSIGNMENTS" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_PLAN_ASSIGNMENTS" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_PLAN_ASSIGNMENTS"/>
+        <memberEnd xmi:idref="RE_PLAN_ASSIGNMENTS" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_ASSIGNMENT_LEAD" name="wird geleitet von">
-        <memberEnd xmi:idref="R_ASSIGNMENT_LEAD"/>
+        <memberEnd xmi:idref="R_ASSIGNMENT_LEAD" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_ASSIGNMENT_LEAD" association="AS_ASSIGNMENT_LEAD" type="C_ASSIGNMENT" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ASSIGNMENT_LEAD" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ASSIGNMENT_LEAD" value="*"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ASSIGNMENT_LEAD" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ASSIGNMENT_LEAD" value="*" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_ASSIGNMENT_LEAD"/>
+        <memberEnd xmi:idref="RE_ASSIGNMENT_LEAD" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_ASSIGNMENT_SCOPES" name="umfasst">
-        <memberEnd xmi:idref="R_ASSIGNMENT_SCOPES"/>
+        <memberEnd xmi:idref="R_ASSIGNMENT_SCOPES" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_ASSIGNMENT_SCOPES" association="AS_ASSIGNMENT_SCOPES" type="C_ASSIGNMENT" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ASSIGNMENT_SCOPES" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ASSIGNMENT_SCOPES" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ASSIGNMENT_SCOPES" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ASSIGNMENT_SCOPES" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_ASSIGNMENT_SCOPES"/>
+        <memberEnd xmi:idref="RE_ASSIGNMENT_SCOPES" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_SCOPE_OBJECTIVES" name="konkretisiert">
-        <memberEnd xmi:idref="R_SCOPE_OBJECTIVES"/>
+        <memberEnd xmi:idref="R_SCOPE_OBJECTIVES" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_SCOPE_OBJECTIVES" association="AS_SCOPE_OBJECTIVES" type="C_SCOPE" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_SCOPE_OBJECTIVES" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_SCOPE_OBJECTIVES" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_SCOPE_OBJECTIVES" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_SCOPE_OBJECTIVES" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_SCOPE_OBJECTIVES"/>
+        <memberEnd xmi:idref="RE_SCOPE_OBJECTIVES" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_SCOPE_PROCESSES" name="prueft Prozess">
-        <memberEnd xmi:idref="R_SCOPE_PROCESSES"/>
+        <memberEnd xmi:idref="R_SCOPE_PROCESSES" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_SCOPE_PROCESSES" association="AS_SCOPE_PROCESSES" type="C_SCOPE" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_SCOPE_PROCESSES" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_SCOPE_PROCESSES" value="*"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_SCOPE_PROCESSES" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_SCOPE_PROCESSES" value="*" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_SCOPE_PROCESSES"/>
+        <memberEnd xmi:idref="RE_SCOPE_PROCESSES" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_OBJECTIVE_RISKS" name="bewertet">
-        <memberEnd xmi:idref="R_OBJECTIVE_RISKS"/>
+        <memberEnd xmi:idref="R_OBJECTIVE_RISKS" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_OBJECTIVE_RISKS" association="AS_OBJECTIVE_RISKS" type="C_OBJECTIVE" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_OBJECTIVE_RISKS" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_OBJECTIVE_RISKS" value="*"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_OBJECTIVE_RISKS" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_OBJECTIVE_RISKS" value="*" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_OBJECTIVE_RISKS"/>
+        <memberEnd xmi:idref="RE_OBJECTIVE_RISKS" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_RISK_CONTROLS" name="wird behandelt durch">
-        <memberEnd xmi:idref="R_RISK_CONTROLS"/>
+        <memberEnd xmi:idref="R_RISK_CONTROLS" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_RISK_CONTROLS" association="AS_RISK_CONTROLS" type="C_RISK" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_RISK_CONTROLS" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_RISK_CONTROLS" value="*"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_RISK_CONTROLS" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_RISK_CONTROLS" value="*" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_RISK_CONTROLS"/>
+        <memberEnd xmi:idref="RE_RISK_CONTROLS" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_ASSIGNMENT_PROCEDURES" name="fuehrt aus">
-        <memberEnd xmi:idref="R_ASSIGNMENT_PROCEDURES"/>
+        <memberEnd xmi:idref="R_ASSIGNMENT_PROCEDURES" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_ASSIGNMENT_PROCEDURES" association="AS_ASSIGNMENT_PROCEDURES" type="C_ASSIGNMENT" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ASSIGNMENT_PROCEDURES" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ASSIGNMENT_PROCEDURES" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ASSIGNMENT_PROCEDURES" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ASSIGNMENT_PROCEDURES" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_ASSIGNMENT_PROCEDURES"/>
+        <memberEnd xmi:idref="RE_ASSIGNMENT_PROCEDURES" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_PROCEDURE_CONTROLS" name="testet">
-        <memberEnd xmi:idref="R_PROCEDURE_CONTROLS"/>
+        <memberEnd xmi:idref="R_PROCEDURE_CONTROLS" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_PROCEDURE_CONTROLS" association="AS_PROCEDURE_CONTROLS" type="C_PROCEDURE" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_PROCEDURE_CONTROLS" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_PROCEDURE_CONTROLS" value="*"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_PROCEDURE_CONTROLS" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_PROCEDURE_CONTROLS" value="*" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_PROCEDURE_CONTROLS"/>
+        <memberEnd xmi:idref="RE_PROCEDURE_CONTROLS" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_PROCEDURE_RESULTS" name="liefert">
-        <memberEnd xmi:idref="R_PROCEDURE_RESULTS"/>
+        <memberEnd xmi:idref="R_PROCEDURE_RESULTS" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_PROCEDURE_RESULTS" association="AS_PROCEDURE_RESULTS" type="C_PROCEDURE" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_PROCEDURE_RESULTS" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_PROCEDURE_RESULTS" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_PROCEDURE_RESULTS" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_PROCEDURE_RESULTS" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_PROCEDURE_RESULTS"/>
+        <memberEnd xmi:idref="RE_PROCEDURE_RESULTS" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_RESULT_EVIDENCE" name="wird belegt durch">
-        <memberEnd xmi:idref="R_RESULT_EVIDENCE"/>
+        <memberEnd xmi:idref="R_RESULT_EVIDENCE" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_RESULT_EVIDENCE" association="AS_RESULT_EVIDENCE" type="C_RESULT" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_RESULT_EVIDENCE" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_RESULT_EVIDENCE" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_RESULT_EVIDENCE" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_RESULT_EVIDENCE" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_RESULT_EVIDENCE"/>
+        <memberEnd xmi:idref="RE_RESULT_EVIDENCE" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_RESULT_FINDING" name="kann begruenden">
-        <memberEnd xmi:idref="R_RESULT_FINDING"/>
+        <memberEnd xmi:idref="R_RESULT_FINDING" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_RESULT_FINDING" association="AS_RESULT_FINDING" type="C_RESULT" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_RESULT_FINDING" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_RESULT_FINDING" value="*"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_RESULT_FINDING" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_RESULT_FINDING" value="*" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_RESULT_FINDING"/>
+        <memberEnd xmi:idref="RE_RESULT_FINDING" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_FINDING_ACTION" name="wird adressiert durch">
-        <memberEnd xmi:idref="R_FINDING_ACTION"/>
+        <memberEnd xmi:idref="R_FINDING_ACTION" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_FINDING_ACTION" association="AS_FINDING_ACTION" type="C_FINDING" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_FINDING_ACTION" value="0"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_FINDING_ACTION" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_FINDING_ACTION" value="0" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_FINDING_ACTION" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_FINDING_ACTION"/>
+        <memberEnd xmi:idref="RE_FINDING_ACTION" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_ACTION_FOLLOWUP" name="wird nachverfolgt durch">
-        <memberEnd xmi:idref="R_ACTION_FOLLOWUP"/>
+        <memberEnd xmi:idref="R_ACTION_FOLLOWUP" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_ACTION_FOLLOWUP" association="AS_ACTION_FOLLOWUP" type="C_ACTION" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ACTION_FOLLOWUP" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ACTION_FOLLOWUP" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ACTION_FOLLOWUP" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ACTION_FOLLOWUP" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_ACTION_FOLLOWUP"/>
+        <memberEnd xmi:idref="RE_ACTION_FOLLOWUP" />
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="AS_ASSIGNMENT_REPORT" name="wird dokumentiert in">
-        <memberEnd xmi:idref="R_ASSIGNMENT_REPORT"/>
+        <memberEnd xmi:idref="R_ASSIGNMENT_REPORT" />
         <ownedEnd xmi:type="uml:Property" xmi:id="RE_ASSIGNMENT_REPORT" association="AS_ASSIGNMENT_REPORT" type="C_ASSIGNMENT" visibility="private">
-          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ASSIGNMENT_REPORT" value="1"/>
-          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ASSIGNMENT_REPORT" value="1"/>
+          <lowerValue xmi:type="uml:LiteralString" xmi:id="REL_ASSIGNMENT_REPORT" value="1" />
+          <upperValue xmi:type="uml:LiteralString" xmi:id="REU_ASSIGNMENT_REPORT" value="1" />
         </ownedEnd>
-        <memberEnd xmi:idref="RE_ASSIGNMENT_REPORT"/>
+        <memberEnd xmi:idref="RE_ASSIGNMENT_REPORT" />
+      </packagedElement>
+      <packagedElement xmi:type="uml:Package" xmi:id="ITREV_ENTITIES" name="IT-Revision_Entities">
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_PLAN" name="Pruefungsplan" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_PLAN" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_PLAN_JAHR" name="Planjahr" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_PLAN_STATUS" name="Freigabestatus" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_PLAN_ASSIGNMENTS" name="Pruefungsauftraege" visibility="public" association="TAB_AS_PLAN_ASSIGNMENTS">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_ASSIGNMENT" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_PLAN_ASSIGNMENTS" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_PLAN_ASSIGNMENTS" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Pruefungsauftrag" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_ASSIGNMENT" name="Pruefungsauftrag" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_ASSIGNMENT" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_ASSIGNMENT_NUMBER" name="Auftragsnummer" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_ASSIGNMENT_TITLE" name="Titel" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_ASSIGNMENT_REASON" name="Pruefungsanlass" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_ASSIGNMENT_STATUS" name="Status" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_PLAN_ASSIGNMENTS" name="PruefungsplanId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsplan" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_ASSIGNMENT_LEAD" name="Pruefungsleitung" visibility="public" association="TAB_AS_ASSIGNMENT_LEAD">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_AUDITOR" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_ASSIGNMENT_LEAD" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_ASSIGNMENT_LEAD" value="1" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Pruefer" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_ASSIGNMENT_SCOPES" name="Pruefungsbereiche" visibility="public" association="TAB_AS_ASSIGNMENT_SCOPES">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_SCOPE" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_ASSIGNMENT_SCOPES" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_ASSIGNMENT_SCOPES" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Pruefungsbereich" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_ASSIGNMENT_PROCEDURES" name="Pruefungshandlungen" visibility="public" association="TAB_AS_ASSIGNMENT_PROCEDURES">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_PROCEDURE" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_ASSIGNMENT_PROCEDURES" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_ASSIGNMENT_PROCEDURES" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Pruefungshandlung" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_ASSIGNMENT_REPORT" name="Pruefungsbericht" visibility="public" association="TAB_AS_ASSIGNMENT_REPORT">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_REPORT" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_ASSIGNMENT_REPORT" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_ASSIGNMENT_REPORT" value="1" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Pruefungsbericht" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_ASSIGNMENT_AUDITOR" name="PrueferId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefer" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_AUDITOR" name="Pruefer" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_AUDITOR" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_AUDITOR_NAME" name="Name" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_AUDITOR_ROLE" name="Rolle" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_AUDITOR_INDEPENDENT" name="Unabhaengigkeit bestaetigt" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Boolean" />
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_SCOPE" name="Pruefungsbereich" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_SCOPE" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_SCOPE_NAME" name="Bezeichnung" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_SCOPE_IMPORTANCE" name="Wesentlichkeit" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_ASSIGNMENT_SCOPES" name="PruefungsauftragId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsauftrag" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_SCOPE_OBJECTIVES" name="Pruefungsziele" visibility="public" association="TAB_AS_SCOPE_OBJECTIVES">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_OBJECTIVE" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_SCOPE_OBJECTIVES" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_SCOPE_OBJECTIVES" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Pruefungsziel" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_SCOPE_PROCESSES" name="IT-Prozesse" visibility="public" association="TAB_AS_SCOPE_PROCESSES">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_PROCESS" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_SCOPE_PROCESSES" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_SCOPE_PROCESSES" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="IT-Prozess" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_OBJECTIVE" name="Pruefungsziel" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_OBJECTIVE" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_OBJECTIVE_DESCRIPTION" name="Beschreibung" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_OBJECTIVE_PRIORITY" name="Prioritaet" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_SCOPE_OBJECTIVES" name="PruefungsbereichId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsbereich" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_OBJECTIVE_RISKS" name="Risikobewertungen" visibility="public" association="TAB_AS_OBJECTIVE_RISKS">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_RISK" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_OBJECTIVE_RISKS" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_OBJECTIVE_RISKS" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="IT-Risiko" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_RISK" name="IT-Risiko" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_RISK" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_RISK_DESCRIPTION" name="Beschreibung" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_RISK_LIKELIHOOD" name="Eintrittswahrscheinlichkeit" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_RISK_IMPACT" name="Auswirkung" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_OBJECTIVE_RISKS" name="PruefungszielId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsziel" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_RISK_CONTROLS" name="IT-Kontrollen" visibility="public" association="TAB_AS_RISK_CONTROLS">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_CONTROL" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_RISK_CONTROLS" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_RISK_CONTROLS" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="IT-Kontrolle" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_PROCESS" name="IT-Prozess" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_PROCESS" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_PROCESS_NAME" name="Name" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_PROCESS_OWNER" name="Prozessverantwortlicher" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_SCOPE_PROCESSES" name="PruefungsbereichId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsbereich" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_CONTROL" name="IT-Kontrolle" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_CONTROL" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_CONTROL_OBJECTIVE" name="Kontrollziel" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_CONTROL_FREQUENCY" name="Frequenz" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_CONTROL_TYPE" name="Manuell oder automatisiert" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_RISK_CONTROLS" name="IT-RisikoId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="IT-Risiko" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_PROCEDURE_CONTROLS" name="PruefungshandlungId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungshandlung" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_PROCEDURE" name="Pruefungshandlung" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_PROCEDURE" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_PROCEDURE_NAME" name="Bezeichnung" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_PROCEDURE_METHOD" name="Pruefmethode" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_PROCEDURE_SAMPLE" name="Stichprobenumfang" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_ASSIGNMENT_PROCEDURES" name="PruefungsauftragId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsauftrag" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_PROCEDURE_CONTROLS" name="gepruefte Kontrollen" visibility="public" association="TAB_AS_PROCEDURE_CONTROLS">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_CONTROL" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_PROCEDURE_CONTROLS" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_PROCEDURE_CONTROLS" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="IT-Kontrolle" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_PROCEDURE_RESULTS" name="Pruefungsergebnisse" visibility="public" association="TAB_AS_PROCEDURE_RESULTS">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_RESULT" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_PROCEDURE_RESULTS" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_PROCEDURE_RESULTS" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Pruefungsergebnis" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_RESULT" name="Pruefungsergebnis" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_RESULT" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_RESULT_STATUS" name="Ergebnisstatus" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_RESULT_CONCLUSION" name="Schlussfolgerung" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_PROCEDURE_RESULTS" name="PruefungshandlungId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungshandlung" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_RESULT_EVIDENCE" name="Nachweise" visibility="public" association="TAB_AS_RESULT_EVIDENCE">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_EVIDENCE" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_RESULT_EVIDENCE" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_RESULT_EVIDENCE" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Pruefungsnachweis" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_RESULT_FINDING" name="Feststellung" visibility="public" association="TAB_AS_RESULT_FINDING">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_FINDING" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_RESULT_FINDING" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_RESULT_FINDING" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Feststellung" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_EVIDENCE" name="Pruefungsnachweis" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_EVIDENCE" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_EVIDENCE_TYPE" name="Nachweisart" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_EVIDENCE_REFERENCE" name="Fundstelle oder Referenz" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_EVIDENCE_DATE" name="ErfasstAm" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_RESULT_EVIDENCE" name="PruefungsergebnisId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsergebnis" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_FINDING" name="Feststellung" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_FINDING" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_FINDING_TITLE" name="Titel" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_FINDING_FACTS" name="Sachverhalt" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_FINDING_RATING" name="Risikoeinstufung" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_RESULT_FINDING" name="PruefungsergebnisId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsergebnis" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_FINDING_ACTION" name="Massnahmenplan" visibility="public" association="TAB_AS_FINDING_ACTION">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_ACTION" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_FINDING_ACTION" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_FINDING_ACTION" value="1" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Massnahmenplan" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_ACTION" name="Massnahmenplan" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_ACTION" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_ACTION_OWNER" name="Massnahmenverantwortlicher" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_ACTION_DUE" name="Zieltermin" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_ACTION_STATUS" name="Umsetzungsstatus" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_FINDING_ACTION" name="FeststellungId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Feststellung" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_ACTION_FOLLOWUP" name="Nachpruefungen" visibility="public" association="TAB_AS_ACTION_FOLLOWUP">
+            <type xmi:type="uml:Class" xmi:idref="TAB_C_FOLLOWUP" />
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_ML_ACTION_FOLLOWUP" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_MU_ACTION_FOLLOWUP" value="*" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:relationship" />
+              <taggedValue tag="lbDMF:relationship:order" value="-1" />
+              <taggedValue tag="lbDMF:relationship:table" value="Nachpruefung" />
+              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_FOLLOWUP" name="Nachpruefung" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_FOLLOWUP" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_FOLLOWUP_DATE" name="Pruefdatum" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_FOLLOWUP_EFFECTIVE" name="Wirksamkeit bestaetigt" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Boolean" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_ACTION_FOLLOWUP" name="MassnahmenplanId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Massnahmenplan" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="TAB_C_REPORT" name="Pruefungsbericht" visibility="package">
+          <xmi:Extension extender="Bouml">
+            <stereotype name="entity" />
+          </xmi:Extension>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_PK_C_REPORT" name="ID" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:pk" />
+            </xmi:Extension>
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_REPORT_TITLE" name="Titel" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_A_REPORT_STATUS" name="Freigabestatus" visibility="private">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_AS_ASSIGNMENT_REPORT" name="PruefungsauftragId" visibility="protected">
+            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
+            <xmi:Extension extender="Bouml">
+              <stereotype name="lbDMF:fk" />
+              <taggedValue tag="lbDMF:order" value="1" />
+              <taggedValue tag="lbDMF:sourcecolumn" value="ID" />
+              <taggedValue tag="lbDMF:table" value="Pruefungsauftrag" />
+            </xmi:Extension>
+          </ownedAttribute>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_PLAN_ASSIGNMENTS" name="plant">
+          <memberEnd xmi:idref="TAB_R_PLAN_ASSIGNMENTS" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_PLAN_ASSIGNMENTS" association="TAB_AS_PLAN_ASSIGNMENTS" type="TAB_C_PLAN" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_PLAN_ASSIGNMENTS" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_PLAN_ASSIGNMENTS" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_PLAN_ASSIGNMENTS" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_ASSIGNMENT_LEAD" name="wird geleitet von">
+          <memberEnd xmi:idref="TAB_R_ASSIGNMENT_LEAD" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_ASSIGNMENT_LEAD" association="TAB_AS_ASSIGNMENT_LEAD" type="TAB_C_ASSIGNMENT" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_ASSIGNMENT_LEAD" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_ASSIGNMENT_LEAD" value="*" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_ASSIGNMENT_LEAD" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_ASSIGNMENT_SCOPES" name="umfasst">
+          <memberEnd xmi:idref="TAB_R_ASSIGNMENT_SCOPES" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_ASSIGNMENT_SCOPES" association="TAB_AS_ASSIGNMENT_SCOPES" type="TAB_C_ASSIGNMENT" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_ASSIGNMENT_SCOPES" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_ASSIGNMENT_SCOPES" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_ASSIGNMENT_SCOPES" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_ASSIGNMENT_PROCEDURES" name="fuehrt aus">
+          <memberEnd xmi:idref="TAB_R_ASSIGNMENT_PROCEDURES" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_ASSIGNMENT_PROCEDURES" association="TAB_AS_ASSIGNMENT_PROCEDURES" type="TAB_C_ASSIGNMENT" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_ASSIGNMENT_PROCEDURES" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_ASSIGNMENT_PROCEDURES" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_ASSIGNMENT_PROCEDURES" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_ASSIGNMENT_REPORT" name="wird dokumentiert in">
+          <memberEnd xmi:idref="TAB_R_ASSIGNMENT_REPORT" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_ASSIGNMENT_REPORT" association="TAB_AS_ASSIGNMENT_REPORT" type="TAB_C_ASSIGNMENT" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_ASSIGNMENT_REPORT" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_ASSIGNMENT_REPORT" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_ASSIGNMENT_REPORT" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_SCOPE_OBJECTIVES" name="konkretisiert">
+          <memberEnd xmi:idref="TAB_R_SCOPE_OBJECTIVES" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_SCOPE_OBJECTIVES" association="TAB_AS_SCOPE_OBJECTIVES" type="TAB_C_SCOPE" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_SCOPE_OBJECTIVES" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_SCOPE_OBJECTIVES" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_SCOPE_OBJECTIVES" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_SCOPE_PROCESSES" name="prueft Prozess">
+          <memberEnd xmi:idref="TAB_R_SCOPE_PROCESSES" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_SCOPE_PROCESSES" association="TAB_AS_SCOPE_PROCESSES" type="TAB_C_SCOPE" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_SCOPE_PROCESSES" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_SCOPE_PROCESSES" value="*" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_SCOPE_PROCESSES" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_OBJECTIVE_RISKS" name="bewertet">
+          <memberEnd xmi:idref="TAB_R_OBJECTIVE_RISKS" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_OBJECTIVE_RISKS" association="TAB_AS_OBJECTIVE_RISKS" type="TAB_C_OBJECTIVE" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_OBJECTIVE_RISKS" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_OBJECTIVE_RISKS" value="*" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_OBJECTIVE_RISKS" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_RISK_CONTROLS" name="wird behandelt durch">
+          <memberEnd xmi:idref="TAB_R_RISK_CONTROLS" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_RISK_CONTROLS" association="TAB_AS_RISK_CONTROLS" type="TAB_C_RISK" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_RISK_CONTROLS" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_RISK_CONTROLS" value="*" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_RISK_CONTROLS" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_PROCEDURE_CONTROLS" name="testet">
+          <memberEnd xmi:idref="TAB_R_PROCEDURE_CONTROLS" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_PROCEDURE_CONTROLS" association="TAB_AS_PROCEDURE_CONTROLS" type="TAB_C_PROCEDURE" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_PROCEDURE_CONTROLS" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_PROCEDURE_CONTROLS" value="*" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_PROCEDURE_CONTROLS" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_PROCEDURE_RESULTS" name="liefert">
+          <memberEnd xmi:idref="TAB_R_PROCEDURE_RESULTS" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_PROCEDURE_RESULTS" association="TAB_AS_PROCEDURE_RESULTS" type="TAB_C_PROCEDURE" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_PROCEDURE_RESULTS" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_PROCEDURE_RESULTS" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_PROCEDURE_RESULTS" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_RESULT_EVIDENCE" name="wird belegt durch">
+          <memberEnd xmi:idref="TAB_R_RESULT_EVIDENCE" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_RESULT_EVIDENCE" association="TAB_AS_RESULT_EVIDENCE" type="TAB_C_RESULT" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_RESULT_EVIDENCE" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_RESULT_EVIDENCE" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_RESULT_EVIDENCE" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_RESULT_FINDING" name="kann begruenden">
+          <memberEnd xmi:idref="TAB_R_RESULT_FINDING" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_RESULT_FINDING" association="TAB_AS_RESULT_FINDING" type="TAB_C_RESULT" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_RESULT_FINDING" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_RESULT_FINDING" value="*" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_RESULT_FINDING" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_FINDING_ACTION" name="wird adressiert durch">
+          <memberEnd xmi:idref="TAB_R_FINDING_ACTION" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_FINDING_ACTION" association="TAB_AS_FINDING_ACTION" type="TAB_C_FINDING" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_FINDING_ACTION" value="0" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_FINDING_ACTION" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_FINDING_ACTION" />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_ACTION_FOLLOWUP" name="wird nachverfolgt durch">
+          <memberEnd xmi:idref="TAB_R_ACTION_FOLLOWUP" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="TAB_RE_ACTION_FOLLOWUP" association="TAB_AS_ACTION_FOLLOWUP" type="TAB_C_ACTION" visibility="private">
+            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_REL_ACTION_FOLLOWUP" value="1" />
+            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_REU_ACTION_FOLLOWUP" value="1" />
+          </ownedEnd>
+          <memberEnd xmi:idref="TAB_RE_ACTION_FOLLOWUP" />
+        </packagedElement>
       </packagedElement>
     </packagedElement>
   </uml:Model>
