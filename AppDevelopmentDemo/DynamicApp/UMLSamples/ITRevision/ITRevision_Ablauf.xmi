@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1">
+  <xmi:Documentation exporter="Bouml" exporterVersion="5.1"/>
+  <uml:Model xmi:type="uml:Model" xmi:id="ITREV_FLOW_MODEL" name="ITRevision_Auditablauf">
+    <packagedElement xmi:type="uml:Package" xmi:id="ITREV_FLOW_PACKAGE" name="IT-Revision">
+      <packagedElement xmi:type="uml:Activity" xmi:id="ACT_AUDIT" name="IT-Pruefung durchfuehren">
+        <node xmi:type="uml:InitialNode" xmi:id="N_START">
+          <outgoing xmi:idref="F01"/>
+        </node>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_ORDER" name="Auftrag, Unabhaengigkeit und Ressourcen klaeren">
+          <incoming xmi:idref="F01"/>
+          <outgoing xmi:idref="F02"/>
+        </node>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_SCOPE" name="Risiken, Ziele und Pruefungsumfang festlegen">
+          <incoming xmi:idref="F02"/>
+          <outgoing xmi:idref="F03"/>
+        </node>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_PROGRAM" name="Pruefungsprogramm und Kriterien abstimmen">
+          <incoming xmi:idref="F03"/>
+          <outgoing xmi:idref="F04"/>
+        </node>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_TEST" name="Kontrollen testen und Nachweise erfassen">
+          <incoming xmi:idref="F04"/>
+          <incoming xmi:idref="F09"/>
+          <outgoing xmi:idref="F05"/>
+        </node>
+        <node xmi:type="uml:DecisionNode" xmi:id="N_EVIDENCE" name="Nachweise ausreichend?">
+          <incoming xmi:idref="F05"/>
+          <outgoing xmi:idref="F06"/>
+          <outgoing xmi:idref="F07"/>
+        </node>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_MORE_TESTS" name="Weitere Pruefungshandlungen definieren">
+          <incoming xmi:idref="F07"/>
+          <outgoing xmi:idref="F09"/>
+        </node>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_FINDINGS" name="Ergebnisse bewerten und Feststellungen abstimmen">
+          <incoming xmi:idref="F06"/>
+          <outgoing xmi:idref="F08"/>
+        </node>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_REPORT" name="Bericht mit Empfehlungen freigeben">
+          <incoming xmi:idref="F08"/>
+          <outgoing xmi:idref="F10"/>
+        </node>
+        <node xmi:type="uml:OpaqueAction" xmi:id="N_FOLLOWUP" name="Massnahmenumsetzung nachverfolgen">
+          <incoming xmi:idref="F10"/>
+          <outgoing xmi:idref="F11"/>
+        </node>
+        <node xmi:type="uml:ActivityFinalNode" xmi:id="N_END">
+          <incoming xmi:idref="F11"/>
+        </node>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F01" source="N_START" target="N_ORDER"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F02" source="N_ORDER" target="N_SCOPE"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F03" source="N_SCOPE" target="N_PROGRAM"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F04" source="N_PROGRAM" target="N_TEST"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F05" source="N_TEST" target="N_EVIDENCE"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F06" source="N_EVIDENCE" target="N_FINDINGS">
+          <guard xmi:type="uml:OpaqueExpression" xmi:id="G_EVIDENCE_YES">
+            <body>Nachweise ausreichend</body>
+          </guard>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F07" source="N_EVIDENCE" target="N_MORE_TESTS">
+          <guard xmi:type="uml:OpaqueExpression" xmi:id="G_EVIDENCE_NO">
+            <body>Nachweise nicht ausreichend</body>
+          </guard>
+        </edge>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F08" source="N_FINDINGS" target="N_REPORT"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F09" source="N_MORE_TESTS" target="N_TEST"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F10" source="N_REPORT" target="N_FOLLOWUP"/>
+        <edge xmi:type="uml:ControlFlow" xmi:id="F11" source="N_FOLLOWUP" target="N_END"/>
+      </packagedElement>
+    </packagedElement>
+  </uml:Model>
+</xmi:XMI>
