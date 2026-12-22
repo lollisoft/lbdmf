@@ -1,0 +1,49 @@
+# BoUML-/lbDMF-XMI-Modellierungsregeln
+
+Diese Regeln halten die beim IT-Revision-Fachmodell verwendeten lbDMF-Konventionen fest. Als maßgebliches XMI-Beispiel dient `../SecondStageModels/lbDMF Manager.xmi`; ergänzend enthält `ITRevision_Fachmodell.xmi` ein kleineres Beispiel mit diesen Regeln. Bei Abweichungen zwischen dieser Beschreibung und einem aktuelleren, nachweislich funktionierenden BoUML-Modell hat das funktionierende Muster Vorrang.
+
+## Formulare und Tabellen
+
+- Eine Formular-Klasse trägt in der BoUML-Erweiterung das Stereotyp `lbDMF:form`.
+- Die zugehörige Tabellenklasse trägt das Stereotyp `entity`.
+- Formular und Tabelle haben exakt denselben Klassennamen.
+- Die Abbildung des Formulars auf seine Tabelle ist eine einfache UML-Dependency: `client` verweist auf die Form-Klasse, `supplier` auf die gleichnamige Entity-Klasse. Dafür keine Assoziation verwenden.
+
+## Formular-zu-Formular-Beziehungen
+
+- Die Beziehung wird als navigierbare Eigenschaft am Quellformular modelliert: ein `ownedAttribute` mit `association` und einem `type`, das per `xmi:idref` auf die Ziel-Form-Klasse zeigt.
+- Der Name der Eigenschaft und der Name der zugehörigen UML-Association entsprechen dem Klassennamen des Zielformulars. Dieser Beziehungsname wird von der Anwendung beispielsweise als Menüeintrag verwendet.
+- Das Eigenschaftsende trägt `lbDMF:masterdetail_action` in der BoUML-Extension; zusätzlich gibt es eine top-level Anwendung `<lbDMF:masterdetail_action ... base_Element="ID_DER_EIGENSCHAFT" />`.
+- Die Anwendung enthält `sourcecolumn` mit dem passenden Quellfeld, über das Master und Detail verknüpft werden.
+- An dieser Formularbeziehung keine `lowerValue`- oder `upperValue`-Multiplizitäten eintragen.
+- Die Association verweist per `memberEnd` auf das Eigenschaftsende und auf ihr rückwärtiges, association-owned `ownedEnd`. Das Rückende verweist auf die Quellklasse und hat `isNavigable="false"`.
+
+## Tabellenbeziehungen
+
+- Eine Tabellenbeziehung ist eine ungerichtete UML-Association mit zwei Enden, die als `ownedAttribute` in den jeweiligen Tabellenklassen liegen. Die Association enthält zwei `memberEnd`-Referenzen auf diese Eigenschaften; sie besitzt für dieses Muster kein eigenes `ownedEnd`.
+- Beide Eigenschaftsenden tragen `lbDMF:relationship` in der BoUML-Extension und jeweils eine top-level `<lbDMF:relationship ... base_Element="ID_DES_ENDES" />`-Anwendung.
+- Die Association und beide Enden sind nicht navigierbar. In den Eigenschaftsenden `isNavigable` nicht setzen. `aggregation="none"` verwenden.
+- Das Ende mit Multiplizität `1` liegt in der Fremdtabelle und ist nach dem konkreten Fremdschlüsselfeld benannt, zum Beispiel `PruefungsplanId`. Sein `type` verweist auf die referenzierte Elterntabelle.
+- Das Ende mit Multiplizität `*` liegt in der Elterntabelle und verweist typmäßig auf die Fremdtabelle. Es wird `anonymous_role_1`, `anonymous_role_2` usw. benannt. Die Nummerierung läuft innerhalb des Modells fortlaufend und ohne Wiederverwendung.
+- Für dieses Modellmuster die Multiplizitäten auf den jeweiligen Eigenschaftsenden als `1`/`1` beziehungsweise `*`/`*` serialisieren; `lowerValue` und `upperValue` erhalten dafür unterschiedliche, global eindeutige `xmi:id`-Werte.
+- Am `*`-Ende enthält das `relationship`-Stereotyp die Metadaten `order="-1"`, `table="<Fremdtabellenname>"` und `sourcecolumn="ID"`. Am `1`-Ende sind diese drei Werte leer. Die inline Tagged Values und die top-level Stereotyp-Anwendung müssen dieselben Werte enthalten.
+
+## lbDMF-Profil und Stereotyp-Anwendungen
+
+- Das lbDMF-Profil muss im XMI definiert und über `profileApplication` auf das UML-Modell angewendet sein. Nur die Stereotyp-Tags auf einzelnen Modellelementen einzutragen, reicht nicht.
+- Die Profildefinition muss die verwendeten Stereotypen enthalten. `masterdetail_action` und `relationship` sind Relation-Stereotypen; `fk` und `pk` sind Attribut-Stereotypen.
+- Jede top-level Stereotyp-Anwendung referenziert das Modellelement mit `base_Element`. Diese ID muss existieren. IDs dürfen im gesamten XMI nicht doppelt vorkommen.
+- Entity-, Form-, PK- und Relationship-Anwendungen werden in den Beispielen sowohl als BoUML-Extension am Element als auch als top-level `lbDMF:`-Element serialisiert. Beide Darstellungen müssen zusammenpassen.
+
+## Prüfung vor der Weitergabe
+
+1. XML/XMI parsen und auf eindeutige `xmi:id`-Werte prüfen.
+2. Alle `xmi:idref`- und `base_Element`-Referenzen auflösen.
+3. Für jede Formularbeziehung prüfen: Zielklasse, Eigenschaftsname und Association-Name stimmen überein; `masterdetail_action` ist auf Eigenschaft und als top-level Anwendung vorhanden; Multiplizitäten fehlen.
+4. Für jede Tabellenbeziehung prüfen: beide Enden tragen `relationship`; das Fremdschlüssel-Ende ist `1` und konkret benannt; das Gegenende ist `*` und `anonymous_role_N`; kein Ende ist navigierbar.
+5. Das Modell in BoUML importieren und die Darstellung der Beziehungen kontrollieren.
+6. Anschließend die konkrete Anwendung bzw. den lbDMF-Import/-Generator prüfen. Ein parsebares XMI oder erfolgreicher BoUML-Import belegt allein noch nicht, dass die Anwendung alle Metadaten wie erwartet verarbeitet.
+
+## Status des IT-Revision-Beispiels
+
+`ITRevision_Fachmodell.xmi` wurde strukturell gegen die genannten Regeln geprüft. Der Import beziehungsweise die Verarbeitung durch die konkrete Anwendung steht noch aus. Erst deren Ergebnis bestätigt abschließend, dass die Anwendung die Stereotyp-Anwendungen, Formular-Menübeziehungen und Tabellenbeziehungen korrekt erkennt.

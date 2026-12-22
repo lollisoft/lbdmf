@@ -6,3 +6,5 @@ Die beiden Dateien sind eigenständige Anschauungsmodelle im UML-2.1/XMI-2.1-For
 - `ITRevision_Ablauf.xmi` zeigt den Prüfungsablauf als UML-Aktivität mit einer Rückschleife für zusätzliche Prüfungshandlungen, wenn Nachweise noch nicht ausreichen.
 
 Die Inhalte sind eigenständig und generisch formuliert. Sie sind keine offizielle ISACA-Vorlage, geben keine ISACA-Publikation wieder und ersetzen weder verbindliche Standards noch fachliche Prüfungsvorgaben. Die XMI-Dateien enthalten UML-Modellelemente, jedoch keine BoUML-spezifischen Diagrammkoordinaten; nach dem Import kann die Darstellung in BoUML angeordnet werden.
+
+Die wiederverwendbaren Konventionen für spätere Modelle stehen in [`BOUML_XMI_MODELLIERUNGSREGELN.md`](BOUML_XMI_MODELLIERUNGSREGELN.md).
