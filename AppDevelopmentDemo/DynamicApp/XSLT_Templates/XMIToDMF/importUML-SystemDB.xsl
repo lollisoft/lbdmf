@@ -132,6 +132,24 @@ declare @Success bit
 exec getorcreateapplication '<xsl:value-of select="$AppName"/>'
 
 	</xsl:when>
+	<xsl:when test="$TargetDBType='Sqlite'">
+<!--
+*********************************************************************************
+The place normally was used within the XMI 1.2 format files and XMISysImport.xsl,
+so unclear if that tenplate is XMI version agnostic. 
+*********************************************************************************
+-->
+		<xsl:call-template name="createDefaultStoredProcs">
+			<xsl:with-param name="ApplicationID" select="../@xmi:id"/>
+			<xsl:with-param name="ApplicationName" select="$AppName"/>
+			<xsl:with-param name="TargetDatabaseType" select="$TargetDBType"/>
+			<xsl:with-param name="TargetDatabaseVersion" select="$TargetDBVersion"/>
+			<xsl:with-param name="database_name" select="$database_name"/>
+			<xsl:with-param name="database_user" select="$database_user"/>
+			<xsl:with-param name="database_pass" select="$database_pass"/>
+		</xsl:call-template>	
+
+	</xsl:when>
 </xsl:choose>
 		
 		
