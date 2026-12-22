@@ -6,7 +6,7 @@
       <appliedProfile xmi:idref="TEVV_LBDMF_PROFILE" />
     </profileApplication>
     <packagedElement xmi:type="uml:Package" xmi:id="TEVV_PACKAGE" name="TEVV">
-      <packagedElement xmi:type="uml:Package" xmi:id="TEVV_FORMS" name="TEVV_Forms">
+      <packagedElement xmi:type="uml:Package" xmi:id="TEVV_FORMS" name="TEVV">
         <packagedElement xmi:type="uml:Class" xmi:id="F_PROGRAMM" name="TEVVProgramm" visibility="public">
           <xmi:Extension extender="Bouml">
             <stereotype name="lbDMF:form" />
