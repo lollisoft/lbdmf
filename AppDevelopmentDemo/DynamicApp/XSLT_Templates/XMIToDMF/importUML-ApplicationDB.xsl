@@ -360,6 +360,11 @@ BEGIN TRANSACTION;
 </xsl:if>
 
 
+<xsl:if test="$TargetDBType = 'Sqlite'">
+-- Speedup many times
+BEGIN TRANSACTION;
+</xsl:if>	
+
 <xsl:if test="$TargetDBType = 'PostgreSQL'">
 -- Speedup many times
 BEGIN TRANSACTION;
