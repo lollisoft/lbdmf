@@ -30,11 +30,14 @@
 /*...sHistory:0:*/
 /**************************************************************
  * $Locker:  $
- * $Revision: 1.71.2.11 $
+ * $Revision: 1.71.2.12 $
  * $Name:  $
- * $Id: lbDatabaseForm.h,v 1.71.2.11 2025/04/12 10:54:06 lothar Exp $
+ * $Id: lbDatabaseForm.h,v 1.71.2.12 2026/12/23 14:03:54 lothar Exp $
  *
  * $Log: lbDatabaseForm.h,v $
+ * Revision 1.71.2.12  2026/12/23 14:03:54  lothar
+ * There was an error in the query used a column that did not exist. To kope best, the user has to look and correct the error.
+ *
  * Revision 1.71.2.11  2025/04/12 10:54:06  lothar
  * Changed my address and copyright start and ending year to reflect
  * my upcoming new home and timeframe of development.
@@ -938,7 +941,7 @@ public:
 	// From lb_I_Form (here unused)
 	void LB_STDCALL init();
 	
-	void LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass);
+	lbErrCodes LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass);
 
 	char* LB_STDCALL getQuery();
 
@@ -1129,7 +1132,7 @@ public:
     void LB_STDCALL addDoubleField(const char* name, wxSizer* sizerMain, wxSizer* sizerControl, wxSizer* sizerLabel, bool hideThisColumn = false);
     void LB_STDCALL addBinaryField(const char* name, wxSizer* sizerMain, wxSizer* sizerControl, wxSizer* sizerLabel, bool hideThisColumn = false);
 
-	bool LB_STDCALL checkMissingNotNullableColumns(const char* sql, lb_I_Container* addcolumns);
+	lbErrCodes LB_STDCALL checkMissingNotNullableColumns(const char* sql, lb_I_Container* addcolumns);
 	
 	bool LB_STDCALL haveNotMappedForeignKeyFields(const char* formName, const char* fieldName);
 		
@@ -1256,7 +1259,7 @@ public:
 	void LB_STDCALL init();
 
 	/*...sfrom DatabaseForm interface:8:*/
-	void LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass);
+	lbErrCodes LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass);
 
 	char* LB_STDCALL getQuery();
 
@@ -1607,7 +1610,7 @@ public:
 	void LB_STDCALL init();
 		
 /*...sfrom DatabaseForm interface:8:*/
-	void LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass);
+	lbErrCodes LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass);
 
 	char* LB_STDCALL getQuery();
 
@@ -1800,7 +1803,7 @@ public:
 	void LB_STDCALL init();
 
 	/*...sfrom DatabaseForm interface:8:*/
-	void LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass);
+	lbErrCodes LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass);
 	
 	char* LB_STDCALL getQuery();
 	

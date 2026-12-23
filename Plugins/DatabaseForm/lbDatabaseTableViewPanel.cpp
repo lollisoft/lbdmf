@@ -1368,7 +1368,7 @@ void LB_STDCALL lbDatabaseTableViewPanel::init() {
 }
 
 /*...svoid LB_STDCALL lbDatabaseTableViewPanel\58\\58\init\40\char\42\ SQLString\44\ char\42\ DBName\44\ char\42\ DBUser\44\ char\42\ DBPass\41\:0:*/
-void LB_STDCALL lbDatabaseTableViewPanel::init(const char* _SQLString, const char* DBName, const char* DBUser, const char* DBPass) {
+lbErrCodes LB_STDCALL lbDatabaseTableViewPanel::init(const char* _SQLString, const char* DBName, const char* DBUser, const char* DBPass) {
 	lbErrCodes err = ERR_NONE;
 	char prefix[100] = "";
 	sprintf(prefix, "%p", this);
@@ -1482,14 +1482,14 @@ void LB_STDCALL lbDatabaseTableViewPanel::init(const char* _SQLString, const cha
 
 	if (database == NULL) {
 		_LOG << "Error: Could not load database backend, either plugin or built in version." LOG_
-		return;
+		return ERR_FORM_INIT;
 	}
 
 	database->init();
 	if (database->connect(DBName, DBName, DBUser, DBPass) != ERR_NONE) {
 		_LOG << "Error: Could not connect to given database: '" << DBName << "'" LOG_
 
-		return;
+		return ERR_FORM_INIT;
 	}
 
 	if (_DBName == NULL) {
@@ -1603,7 +1603,7 @@ void LB_STDCALL lbDatabaseTableViewPanel::init(const char* _SQLString, const cha
 		_LOG << msglog->charrep() LOG_
 
 		meta->msgBox(_trans("Error"), msg->charrep());
-		return;
+		return ERR_FORM_INIT;
 	}
 
 	sampleQuery->first();
@@ -1916,6 +1916,8 @@ _CL_LOG << "Connect event handlers" LOG_
 	if (sampleQuery->getColumns() == 0) {
 		meta->msgBox("Warning", "Database backend does not contain any columns.");
 	}
+	
+	return ERR_NONE;
 }
 /*...e*/
 

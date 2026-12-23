@@ -1617,6 +1617,9 @@ lbDatabaseLayerQuery::~lbDatabaseLayerQuery() {
 lbErrCodes LB_STDCALL lbDatabaseLayerQuery::createMetaInformation() {
 	lbErrCodes err = ERR_NONE;
 	int count = 0;
+	
+	_CL_LOG << "lbDatabaseLayerQuery::createMetaInformation() Called." LOG_
+	
 	// Be sure
 	destroyMetaInformation();
 
@@ -1659,10 +1662,10 @@ lbErrCodes LB_STDCALL lbDatabaseLayerQuery::createMetaInformation() {
 
 				// Store the number of primary keys for the table of the first column.
 				/// \todo Joins and multible tables not supported yet.
-				wxString tableCheck = metadata->GetTableForColumn(1);
+				wxString tableCheck = metadata->GetTableForColumn(i);
 				
 				if (tableCheck == "") {
-					_LOGERROR << "Error: lbDatabaseLayerQuery::createMetaInformation() can not retrieve table for first column (" << column.c_str() << ", SQL: " << szSql << ")" LOG_
+					_LOGERROR << "Error: lbDatabaseLayerQuery::createMetaInformation() can not retrieve table for column (" << column.c_str() << ", SQL: " << szSql << ")" LOG_
 					return ERR_DB_QUERYFAILED;
 				}
 				
@@ -1670,6 +1673,11 @@ lbErrCodes LB_STDCALL lbDatabaseLayerQuery::createMetaInformation() {
 
 				wxString table = metadata->GetTableForColumn(column);
 				*tablename = table.c_str();
+
+				if (*tablename == "") {
+					_LOGERROR << "Error: lbDatabaseLayerQuery::createMetaInformation() can not retrieve valid non empty table name for column (" << column.c_str() << ", SQL: " << szSql << ")" LOG_
+					return ERR_DB_QUERYFAILED;
+				}
 
 				// Store the table name per column
 				cachedColumnTableNames->insert(&ukTable, &key);
@@ -3484,10 +3492,12 @@ bool LB_STDCALL lbDatabaseLayerQuery::getReadonly(const char* column) {
 lb_I_String* LB_STDCALL lbDatabaseLayerQuery::getTableName(const char* columnName) {
 	lbErrCodes err = ERR_NONE;
 	UAP_REQUEST(getModuleInstance(), lb_I_String, table)
+	UAP_REQUEST(getModuleInstance(), lb_I_String, orgname)
 	UAP_REQUEST(getModuleInstance(), lb_I_String, name)
 	*name = columnName;
+	*orgname = columnName;
 	
-	_LOG << "lbDatabaseLayerQuery::getTableName(" << columnName << ") called." LOG_
+	_LOG << "lbDatabaseLayerQuery::getTableName(" << name->charrep() << ") called." LOG_
 	
 	if (theResult == NULL) {
 		_CL_VERBOSE << "Error: No resultset available. Try reopen." LOG_
@@ -3516,24 +3526,77 @@ lb_I_String* LB_STDCALL lbDatabaseLayerQuery::getTableName(const char* columnNam
 		uk = cachedColumnNames->nextElement();
 		QI(uk, lb_I_String, column)
 
+		_CL_LOG << "Column: " << column->charrep() << ", Searched: " << name->charrep() LOG_
+
 		if (column->equals(*&name)) {
 			key = cachedColumnNames->currentKey();
 			QI(key, lb_I_Integer, index)
 			cachedColumnNames->finishIteration();
 
-			_LOG << "lbDatabaseLayerQuery::getTableName(" << columnName << ") checks column mapping with key: " << key->charrep() LOG_
+			_LOG << "lbDatabaseLayerQuery::getTableName(" << name->charrep() << ") checks column mapping with key: " << key->charrep() LOG_
 			
 			if (cachedColumnTableNames->exists(&key) == 1) {
 				UAP(lb_I_Unknown, uk)
 				UAP(lb_I_String, table)
 				uk = cachedColumnTableNames->getElement(&key);
 				QI(uk, lb_I_String, table)
+				_CL_LOG << "Found: " << table->charrep() LOG_
 				table++;
 				return table.getPtr();
 			}
 		}
 	}
+
+	*name = orgname->replace("\"", "");
+
+	cachedColumnNames->finishIteration();
+	while (cachedColumnNames->hasMoreElements() == 1) {
+		UAP(lb_I_Unknown, uk)
+		UAP(lb_I_KeyBase, key)
+		UAP(lb_I_String, column)
+		UAP(lb_I_Integer, index)
+
+		uk = cachedColumnNames->nextElement();
+		QI(uk, lb_I_String, column)
+
+		_CL_LOG << "Column: " << column->charrep() << ", Searched: " << name->charrep() LOG_
+
+		if (column->equals(*&name)) {
+			key = cachedColumnNames->currentKey();
+			QI(key, lb_I_Integer, index)
+			cachedColumnNames->finishIteration();
+
+			_LOG << "lbDatabaseLayerQuery::getTableName(" << name->charrep() << ") checks column mapping with key: " << key->charrep() LOG_
+			
+			if (cachedColumnTableNames->exists(&key) == 1) {
+				UAP(lb_I_Unknown, uk)
+				UAP(lb_I_String, table)
+				uk = cachedColumnTableNames->getElement(&key);
+				QI(uk, lb_I_String, table)
+				_CL_LOG << "Found: " << table->charrep() LOG_
+				table++;
+				return table.getPtr();
+			}
+		}
+	}
+
 	_LOG << "Error: Mapping of column name over index to table name not found." LOG_
+
+	_CL_LOG << "CachedColumnNames contains: " LOG_
+
+	cachedColumnNames->finishIteration();
+	while (cachedColumnNames->hasMoreElements() == 1) {
+		UAP(lb_I_Unknown, uk)
+		UAP(lb_I_KeyBase, key)
+		UAP(lb_I_String, column)
+		UAP(lb_I_Integer, index)
+
+		uk = cachedColumnNames->nextElement();
+		QI(uk, lb_I_String, column)
+
+		_CL_LOG << "Column: " << column->charrep() LOG_
+	}
+
 	*table = "";
 	table++;
 	return table.getPtr();

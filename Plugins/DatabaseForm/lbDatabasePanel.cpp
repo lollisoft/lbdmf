@@ -1266,12 +1266,13 @@ void LB_STDCALL lbDatabasePanel::addDateField(const char* name, wxSizer* sizerMa
 }
 
 
-bool LB_STDCALL lbDatabasePanel::checkMissingNotNullableColumns(const char* sql, lb_I_Container* addcolumns) {
+lbErrCodes LB_STDCALL lbDatabasePanel::checkMissingNotNullableColumns(const char* sql, lb_I_Container* addcolumns) {
 	lbErrCodes err = ERR_NONE;
 	UAP_REQUEST(getModuleInstance(), lb_I_Container, columns)
 	UAP_REQUEST(getModuleInstance(), lb_I_Container, tables)
 	UAP_REQUEST(getModuleInstance(), lb_I_Container, allcolumns)
 	UAP_REQUEST(getModuleInstance(), lb_I_Container, notnullablecolumns)
+	UAP_REQUEST(getModuleInstance(), lb_I_MetaApplication, meta)
 
 	UAP(lb_I_KeyBase, key)
 	UAP_REQUEST(getModuleInstance(), lb_I_Integer, col)
@@ -1283,8 +1284,9 @@ bool LB_STDCALL lbDatabasePanel::checkMissingNotNullableColumns(const char* sql,
 	checkQuery = database->getQuery(_DBName->charrep(), 0);
 	if ((err = checkQuery->query(SQLString->charrep(), true)) != ERR_NONE) {
 		if (err == ERR_DB_QUERYFAILED) {
+			meta->msgBox("Error", "Query database failed. Please inspect logfile for given query for the form matches database");
 			_LOG << "lbDatabasePanel::checkMissingNotNullableColumns() Error: Could not analyse for missing mandatory fields. Query probably failed while gathering meta information." LOG_
-			return false;
+			return ERR_DB_QUERYFAILED;
 		}
 	}
 
@@ -1386,7 +1388,9 @@ bool LB_STDCALL lbDatabasePanel::checkMissingNotNullableColumns(const char* sql,
 
 	// Add code to automatically repair configuration
 
-	return result;
+	if (result == true) return ERR_MODELDATA_MISSING_NOTNULLABLECOLUMN;
+
+	return ERR_NONE;
 }
 
 void LB_STDCALL lbDatabasePanel::init() {
@@ -1394,7 +1398,7 @@ void LB_STDCALL lbDatabasePanel::init() {
 }
 
 /*...svoid LB_STDCALL lbDatabasePanel\58\\58\init\40\char\42\ SQLString\44\ char\42\ DBName\44\ char\42\ DBUser\44\ char\42\ DBPass\41\:0:*/
-void LB_STDCALL lbDatabasePanel::init(const char* _SQLString, const char* DBName, const char* DBUser, const char* DBPass) {
+lbErrCodes LB_STDCALL lbDatabasePanel::init(const char* _SQLString, const char* DBName, const char* DBUser, const char* DBPass) {
 	lbErrCodes err = ERR_NONE;
 	char prefix[100] = "";
 	sprintf(prefix, "%p", this);
@@ -1416,7 +1420,7 @@ void LB_STDCALL lbDatabasePanel::init(const char* _SQLString, const char* DBName
 	if (uk == NULL) {
 		_LOG << "Error: Have got a null pointer for the active document. This should not happen." LOG_
 		meta->msgBox("Error", "Failed to get active document. There is a software error.");
-		return;
+		return ERR_FORM_INIT;
 	}
 		
 	QI(uk, lb_I_Parameter, params)
@@ -1520,14 +1524,14 @@ void LB_STDCALL lbDatabasePanel::init(const char* _SQLString, const char* DBName
 
 	if (database == NULL) {
 		meta->msgBox("Error", "Could not load database backend, either plugin or built in version.");
-		return;
+		return ERR_FORM_INIT;
 	}
 
 	database->init();
 	if (database->connect(DBName, DBName, DBUser, DBPass) != ERR_NONE) {
 		_LOG << "Error: Could not connect to given database: '" << DBName << "'" LOG_
 
-		return;
+		return ERR_FORM_INIT;
 	}
 
 	if (_DBName == NULL) {
@@ -1610,7 +1614,13 @@ void LB_STDCALL lbDatabasePanel::init(const char* _SQLString, const char* DBName
 
 	bool addmissingcolumns = false;
 
-	if (checkMissingNotNullableColumns(SQLString->charrep(), *&addcolumns)) {
+	lbErrCodes errCheck = ERR_NONE;
+	
+	errCheck = checkMissingNotNullableColumns(SQLString->charrep(), *&addcolumns);
+
+	if (errCheck == ERR_DB_QUERYFAILED) return ERR_FORM_INIT;
+
+	if (errCheck == ERR_MODELDATA_MISSING_NOTNULLABLECOLUMN) {
 		UAP_REQUEST(getModuleInstance(), lb_I_String, msg)
 		UAP_REQUEST(getModuleInstance(), lb_I_String, msglog)
 
@@ -1690,7 +1700,7 @@ void LB_STDCALL lbDatabasePanel::init(const char* _SQLString, const char* DBName
 		_LOG << msglog->charrep() LOG_
 
 		meta->msgBox(_trans("Error"), msg->charrep());
-		return;
+		return ERR_FORM_INIT;
 	}
 
 	sampleQuery->first();
@@ -2072,6 +2082,8 @@ _CL_LOG << "Connect event handlers" LOG_
 	// The event does not need any parameter, thus I can fire it this way like pressing a menu entry.
 	sprintf(eventName, "%pDBFormInitialized", evHandler);
 	meta->fireEvent(eventName);
+	
+	return ERR_NONE;
 }
 /*...e*/
 

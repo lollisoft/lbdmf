@@ -1068,7 +1068,9 @@ lbErrCodes LB_STDCALL lbDynamicApplication::loadDatabaseSchema(lb_I_Unknown* uk)
                 pl = PM->getFirstMatchingPlugin("lb_I_DatabaseOperation", "DatabaseInputStreamVisitor");
                 if (pl != NULL) ukPl = pl->getImplementation();
                 if (ukPl != NULL) QI(ukPl, lb_I_DatabaseOperation, fOpDB)
-                        isDBAvailable = fOpDB->begin("lbDMF", systemdatabase.getPtr());
+
+				isDBAvailable = fOpDB->begin("lbDMF", systemdatabase.getPtr());
+				fOpDB->addSystemDatabase("lbDMF", systemdatabase.getPtr());
         }
 
         _CL_LOG << "Load database schema from target database ..." LOG_

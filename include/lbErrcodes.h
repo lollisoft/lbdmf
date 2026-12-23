@@ -30,11 +30,14 @@
 /*...sRevision history:0:*/
 /**************************************************************
  * $Locker:  $
- * $Revision: 1.46.2.6 $
+ * $Revision: 1.46.2.7 $
  * $Name:  $
- * $Id: lbErrcodes.h,v 1.46.2.6 2025/04/12 10:54:06 lothar Exp $
+ * $Id: lbErrcodes.h,v 1.46.2.7 2026/12/23 14:03:54 lothar Exp $
  *
  * $Log: lbErrcodes.h,v $
+ * Revision 1.46.2.7  2026/12/23 14:03:54  lothar
+ * There was an error in the query used a column that did not exist. To kope best, the user has to look and correct the error.
+ *
  * Revision 1.46.2.6  2025/04/12 10:54:06  lothar
  * Changed my address and copyright start and ending year to reflect
  * my upcoming new home and timeframe of development.
@@ -388,8 +391,11 @@ enum lbErrCodes {
 	ERR_INVALID_INTERCEPTED_INSTANCE,
 
 /* Errorcodes for form validation */
+	ERR_FORM_INIT,
 	ERR_FORM_VALIDATION,
 
+	ERR_MODELDATA_MISSING_DEFINITION,
+	ERR_MODELDATA_MISSING_NOTNULLABLECOLUMN,
 
 /* Dynamic app storage */
 	ERR_DOCUMENTELEMENT_MISSING,

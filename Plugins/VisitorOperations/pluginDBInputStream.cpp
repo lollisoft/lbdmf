@@ -927,10 +927,9 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_DBTables* tables) {
 	currentApplicationId->setData(_currentApplicationId);
 
 	*query = "select id, catalogname, schemaname, tablename, tabletype, tableremarks, anwendungenid ";
-	*query += "dbtableid from dbprimarykey ";
-	*query += "where dbtableid IN (select id from dbtable where anwendungenid = ";
+	*query += "from dbtable ";
+	*query += "where anwendungenid = ";
 	*query += currentApplicationId->charrep();
-	*query += ")";
 
 	if (q->query(query->charrep()) != ERR_NONE) {
 		_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_
@@ -1554,10 +1553,9 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_DBTables* tables) {
 		currentApplicationId->setData(_currentApplicationId);
 
 		*query = "select id, catalogname, schemaname, tablename, tabletype, tableremarks, anwendungenid ";
-		*query += "dbtableid from dbprimarykey ";
-		*query += "where dbtableid IN (select id from dbtable where anwendungenid = ";
+		*query += "from dbtable ";
+		*query += "where anwendungenid = ";
 		*query += currentApplicationId->charrep();
-		*query += ")";
 
 		if (q->query(query->charrep()) != ERR_NONE) {
 			_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_

@@ -1185,7 +1185,7 @@ public:
 	 * A database form needs a query object, from whom it should
 	 * show the data.
 	 */
-	virtual void LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass) = 0;
+	virtual lbErrCodes LB_STDCALL init(const char* SQLString, const char* DBName, const char* DBUser, const char* DBPass) = 0;
 
 	/**
 	 * \brief Get the used SQL query.
