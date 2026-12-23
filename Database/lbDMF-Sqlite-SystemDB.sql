@@ -2139,7 +2139,7 @@ INSERT OR IGNORE INTO "formular_parameters" (parametername, parametervalue, form
 
 -- Create query for dbtableparameter (BOUML_0x30382_4)
 INSERT OR IGNORE INTO "formular_parameters" (parametername, parametervalue, formularid)
-SELECT 'query', 'select "parametername", "parametervalue", "tableid" from "dbtableparameter"', id FROM "formulare" WHERE name = 'TableParameter' and anwendungid in (select id from anwendungen where name = 'lbDMF Manager');
+SELECT 'query', 'select "parametername", "parametervalue", "dbtableid" from "dbtableparameter"', id FROM "formulare" WHERE name = 'TableParameter' and anwendungid in (select id from anwendungen where name = 'lbDMF Manager');
 
 
 
