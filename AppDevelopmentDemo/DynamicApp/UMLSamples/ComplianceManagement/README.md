@@ -1,9 +1,9 @@
 # Compliance Management für KMU
 
-Dieses XMI-Beispiel modelliert zwei Werkzeuge in einer Anwendung:
+Die beiden Werkzeuge liegen in separaten XMI-Dateien und sind eigenständige lbDMF-Anwendungen:
 
-1. **Compliance-Einführung planen:** ein KMU erfasst sein Compliance-Programm, relevante Anforderungen und deren Anwendbarkeit, Risiken, Umsetzungsmassnahmen sowie die zugehörigen Nachweise.
-2. **Eingangsrechnungen prüfen:** ein konkreter, bewusst einfacher Prozess dokumentiert Prüfschritte, Freigabe, Abweichungen und Belegreferenzen für Eingangsrechnungen.
+1. **Compliance-Einführung planen:** [`ComplianceKMU_Fachmodell.xmi`](ComplianceKMU_Fachmodell.xmi) modelliert Programm, Anforderungen und Anwendbarkeit, Risiken, Umsetzungsmassnahmen sowie Nachweise.
+2. **Eingangsrechnungen prüfen:** [`Eingangsrechnungspruefung_Fachmodell.xmi`](Eingangsrechnungspruefung_Fachmodell.xmi) dokumentiert Prüfschritte, Freigabe, Abweichungen und Belegreferenzen.
 
 Das zweite Werkzeug ist als Beispiel für die Umsetzung einer vom Unternehmen festgelegten internen Richtlinie gedacht. Es bildet keine vollständige steuerliche oder rechtliche Rechnungsprüfung ab und behauptet nicht, gesetzliche Anforderungen abschließend zu bestimmen. Fachliche Prüfkriterien, Zuständigkeiten, Aufbewahrung, Freigabegrenzen und Rechtsgrundlagen müssen für das jeweilige Unternehmen mit qualifizierten Fachleuten festgelegt und gepflegt werden.
 
@@ -13,19 +13,19 @@ Die fachliche Anregung ist Martin R. Schultz, *Compliance Management im Unterneh
 
 ## Modellstruktur
 
-Das XMI [`ComplianceKMU_Fachmodell.xmi`](ComplianceKMU_Fachmodell.xmi) enthält zehn Form-/Entity-Paare:
+Jedes XMI enthält fünf Form-/Entity-Paare:
 
-| Werkzeug | Formulare |
+| Modell | Formulare |
 | --- | --- |
-| Einführung planen | `ComplianceProgramm`, `ComplianceAnforderung`, `ComplianceRisiko`, `Umsetzungsmassnahme`, `ComplianceNachweis` |
-| Eingangsrechnungen prüfen | `Eingangsrechnung`, `Rechnungspruefschritt`, `Rechnungsfreigabe`, `ComplianceAbweichung`, `Belegreferenz` |
+| `ComplianceKMU_Fachmodell.xmi` | `ComplianceProgramm`, `ComplianceAnforderung`, `ComplianceRisiko`, `Umsetzungsmassnahme`, `ComplianceNachweis` |
+| `Eingangsrechnungspruefung_Fachmodell.xmi` | `Eingangsrechnung`, `Rechnungspruefschritt`, `Rechnungsfreigabe`, `ComplianceAbweichung`, `Belegreferenz` |
 
-Formular-zu-Formular-Navigation nutzt `masterdetail_action`; Tabellenrelationen sind ungerichtet und verwenden `relationship` mit `1`-/`*`-Multiplizitäten. Das Formular-Package heißt wie die Anwendung `ComplianceKMU`. Die wiederverwendbaren Serialisierungsregeln sind in [`../ITRevision/BOUML_XMI_MODELLIERUNGSREGELN.md`](../ITRevision/BOUML_XMI_MODELLIERUNGSREGELN.md) dokumentiert.
+Formular-zu-Formular-Navigation nutzt `masterdetail_action`; Tabellenrelationen sind ungerichtet und verwenden `relationship` mit `1`-/`*`-Multiplizitäten. Das jeweilige Formular-Package heißt wie die Anwendung: `ComplianceKMU` beziehungsweise `Eingangsrechnungspruefung`. Die `anonymous_role_N`-Nummerierung beginnt in jedem unabhängigen Modell bei 1. Die wiederverwendbaren Serialisierungsregeln stehen in [`../ITRevision/BOUML_XMI_MODELLIERUNGSREGELN.md`](../ITRevision/BOUML_XMI_MODELLIERUNGSREGELN.md).
 
 ## Package Properties und Versionierung
 
-Das Anwendungspackage enthält Package Properties nach dem lbDMF-Demoformat. Die Logging-Werte entsprechen der Referenz (`Lollisoft`, `client`, `client`); die Service-Endpunkte zeigen auf `localhost` mit den Referenzports `49381` und `8000`. `ProductCode` und `UpgradeCode` wurden individuell für dieses Modell erzeugt. Als neues Modell startet es mit `ProductVersion=1.0.0.0`. Vor jedem Commit mit einer Änderung am XMI ist die vierteilige Produktversion zu erhöhen.
+Beide Anwendungspackages enthalten Package Properties nach dem lbDMF-Demoformat. Die Logging-Werte entsprechen der Referenz (`Lollisoft`, `client`, `client`); die Service-Endpunkte zeigen auf `localhost` mit den Referenzports `49381` und `8000`. `ProductCode` und `UpgradeCode` sind pro Anwendung individuell und voneinander verschieden. Die bestehende Planung wurde beim Aufteilen auf `ProductVersion=1.0.1.0` erhöht; die getrennte Rechnungsprüfung startet als neues Modell bei `1.0.0.0`. Vor jedem weiteren Commit mit einer Änderung an einer XMI-Datei ist die jeweilige vierteilige Produktversion zu erhöhen.
 
 ## Validierungsstatus
 
-Das XMI wurde strukturell erzeugt und auf XML-Parsing, eindeutige IDs sowie auflösbare interne `idref`- und `base_Element`-Referenzen geprüft. Das Modell wurde noch nicht in der konkreten lbDMF-Anwendung oder in BoUML importiert. Die praktische Verwendbarkeit der Forms, Generierung und des SQLite-Schemas ist daher noch offen.
+Beide XMI-Dateien wurden auf XML-Parsing, eindeutige IDs, auflösbare interne Referenzen, vollständige Form-/Entity-Zuordnungen und Beziehungen geprüft. Die Modelle wurden noch nicht in der konkreten lbDMF-Anwendung oder in BoUML importiert. Die praktische Verwendbarkeit der Forms, Generierung und SQLite-Schemas ist daher noch offen.

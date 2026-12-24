@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <xmi:XMI xmlns:lbDMF="http:///schemas/lbDMF/1" xmlns:uml="http://schema.omg.org/spec/UML/2.1" xmlns:xmi="http://schema.omg.org/spec/XMI/2.1" xmi:version="2.1">
   <xmi:Documentation exporter="Bouml" exporterVersion="5.1" />
-  <uml:Model xmi:type="uml:Model" xmi:id="COMPLIANCE_KMU_MODEL" name="ComplianceKMU_Fachmodell">
+  <uml:Model xmi:type="uml:Model" xmi:id="COMPLIANCEKMU_MODEL" name="ComplianceKMU_Fachmodell">
     <profileApplication xmi:type="uml:ProfileApplication" xmi:id="COMPLIANCE_KMU_PROFILE_APPLICATION">
       <appliedProfile xmi:idref="COMPLIANCE_KMU_LBDMF_PROFILE" />
     </profileApplication>
-    <packagedElement xmi:type="uml:Package" xmi:id="COMPLIANCE_KMU_PACKAGE" name="ComplianceKMU">
+    <packagedElement xmi:type="uml:Package" xmi:id="COMPLIANCEKMU_PACKAGE" name="ComplianceKMU">
       <xmi:Extension extender="Bouml">
-        <taggedValue tag="ProductVersion" value="1.0.0.0" />
+        <taggedValue tag="ProductVersion" value="1.0.1.0" />
         <taggedValue tag="LoggingNamespaceName" value="Lollisoft" />
         <taggedValue tag="DataStoreBaseAddress" value="net.tcp://localhost:49381" />
         <taggedValue tag="LoggingStrategy" value="client" />
@@ -16,7 +16,7 @@
         <taggedValue tag="ProductCode" value="7C84373C-C0EF-44AF-BA9D-28ED3299DAE3" />
         <taggedValue tag="LoggingImplementation" value="client" />
       </xmi:Extension>
-      <packagedElement xmi:type="uml:Package" xmi:id="COMPLIANCE_KMU_FORMS_PACKAGE" name="ComplianceKMU">
+      <packagedElement xmi:type="uml:Package" xmi:id="COMPLIANCEKMU_FORMS_PACKAGE" name="ComplianceKMU">
         <packagedElement xmi:type="uml:Class" xmi:id="F_COMPLIANCEPROGRAMM" name="ComplianceProgramm" visibility="public">
           <xmi:Extension extender="Bouml">
             <stereotype name="lbDMF:form" />
@@ -173,162 +173,6 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
         </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="F_EINGANGSRECHNUNG" name="Eingangsrechnung" visibility="public">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="lbDMF:form" />
-            <taggedValue tag="lbDMF:toolbarimagefile" value="" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_00" name="Name" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_01" name="Lieferant" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_02" name="Rechnungsnummer" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_03" name="Rechnungsdatum" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_04" name="Betrag" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_05" name="Waehrung" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_06" name="EingegangenAm" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_07" name="Status" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FORM_R_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" name="Rechnungspruefschritt" visibility="protected" association="FORM_AS_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="F_RECHNUNGSPRUEFSCHRITT" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:masterdetail_action" />
-              <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Name" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FORM_R_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" name="Rechnungsfreigabe" visibility="protected" association="FORM_AS_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="F_RECHNUNGSFREIGABE" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:masterdetail_action" />
-              <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Name" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FORM_R_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" name="ComplianceAbweichung" visibility="protected" association="FORM_AS_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="F_COMPLIANCEABWEICHUNG" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:masterdetail_action" />
-              <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Name" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FORM_R_10_EINGANGSRECHNUNG_BELEGREFERENZ" name="Belegreferenz" visibility="protected" association="FORM_AS_10_EINGANGSRECHNUNG_BELEGREFERENZ" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="F_BELEGREFERENZ" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:masterdetail_action" />
-              <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Name" />
-            </xmi:Extension>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="F_RECHNUNGSPRUEFSCHRITT" name="Rechnungspruefschritt" visibility="public">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="lbDMF:form" />
-            <taggedValue tag="lbDMF:toolbarimagefile" value="" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSPRUEFSCHRITT_00" name="Name" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSPRUEFSCHRITT_01" name="Pruefkriterium" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSPRUEFSCHRITT_02" name="Ergebnis" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSPRUEFSCHRITT_03" name="Kommentar" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSPRUEFSCHRITT_04" name="GeprueftVon" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FORM_R_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" name="ComplianceAbweichung" visibility="protected" association="FORM_AS_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="F_COMPLIANCEABWEICHUNG" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:masterdetail_action" />
-              <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Name" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FORM_R_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" name="Belegreferenz" visibility="protected" association="FORM_AS_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="F_BELEGREFERENZ" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:masterdetail_action" />
-              <taggedValue tag="lbDMF:masterdetail_action:sourcecolumn" value="Name" />
-            </xmi:Extension>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="F_RECHNUNGSFREIGABE" name="Rechnungsfreigabe" visibility="public">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="lbDMF:form" />
-            <taggedValue tag="lbDMF:toolbarimagefile" value="" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSFREIGABE_00" name="Name" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSFREIGABE_01" name="Entscheider" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSFREIGABE_02" name="Entscheidung" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSFREIGABE_03" name="EntschiedenAm" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSFREIGABE_04" name="Begruendung" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="F_COMPLIANCEABWEICHUNG" name="ComplianceAbweichung" visibility="public">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="lbDMF:form" />
-            <taggedValue tag="lbDMF:toolbarimagefile" value="" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCEABWEICHUNG_00" name="Name" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCEABWEICHUNG_01" name="Beschreibung" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCEABWEICHUNG_02" name="Schweregrad" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCEABWEICHUNG_03" name="Ursache" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCEABWEICHUNG_04" name="Bearbeitungsstatus" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="F_BELEGREFERENZ" name="Belegreferenz" visibility="public">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="lbDMF:form" />
-            <taggedValue tag="lbDMF:toolbarimagefile" value="" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_BELEGREFERENZ_00" name="Name" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_BELEGREFERENZ_01" name="Belegart" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_BELEGREFERENZ_02" name="SpeicherortOderReferenz" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_BELEGREFERENZ_03" name="ErfasstAm" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="FA_BELEGREFERENZ_04" name="Vertraulichkeit" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-        </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="FORM_AS_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" name="ComplianceAnforderung" visibility="protected">
           <memberEnd xmi:idref="FORM_R_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" />
           <ownedEnd xmi:type="uml:Property" xmi:id="FORM_RE_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" association="FORM_AS_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" type="F_COMPLIANCEPROGRAMM" visibility="private" aggregation="none" isNavigable="false" />
@@ -359,38 +203,8 @@
           <ownedEnd xmi:type="uml:Property" xmi:id="FORM_RE_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" association="FORM_AS_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" type="F_UMSETZUNGSMASSNAHME" visibility="private" aggregation="none" isNavigable="false" />
           <memberEnd xmi:idref="FORM_RE_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" />
         </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="FORM_AS_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" name="Rechnungspruefschritt" visibility="protected">
-          <memberEnd xmi:idref="FORM_R_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="FORM_RE_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" association="FORM_AS_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" type="F_EINGANGSRECHNUNG" visibility="private" aggregation="none" isNavigable="false" />
-          <memberEnd xmi:idref="FORM_RE_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="FORM_AS_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" name="Rechnungsfreigabe" visibility="protected">
-          <memberEnd xmi:idref="FORM_R_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="FORM_RE_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" association="FORM_AS_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" type="F_EINGANGSRECHNUNG" visibility="private" aggregation="none" isNavigable="false" />
-          <memberEnd xmi:idref="FORM_RE_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="FORM_AS_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" name="ComplianceAbweichung" visibility="protected">
-          <memberEnd xmi:idref="FORM_R_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="FORM_RE_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" association="FORM_AS_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" type="F_EINGANGSRECHNUNG" visibility="private" aggregation="none" isNavigable="false" />
-          <memberEnd xmi:idref="FORM_RE_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="FORM_AS_10_EINGANGSRECHNUNG_BELEGREFERENZ" name="Belegreferenz" visibility="protected">
-          <memberEnd xmi:idref="FORM_R_10_EINGANGSRECHNUNG_BELEGREFERENZ" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="FORM_RE_10_EINGANGSRECHNUNG_BELEGREFERENZ" association="FORM_AS_10_EINGANGSRECHNUNG_BELEGREFERENZ" type="F_EINGANGSRECHNUNG" visibility="private" aggregation="none" isNavigable="false" />
-          <memberEnd xmi:idref="FORM_RE_10_EINGANGSRECHNUNG_BELEGREFERENZ" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="FORM_AS_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" name="ComplianceAbweichung" visibility="protected">
-          <memberEnd xmi:idref="FORM_R_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="FORM_RE_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" association="FORM_AS_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" type="F_RECHNUNGSPRUEFSCHRITT" visibility="private" aggregation="none" isNavigable="false" />
-          <memberEnd xmi:idref="FORM_RE_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="FORM_AS_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" name="Belegreferenz" visibility="protected">
-          <memberEnd xmi:idref="FORM_R_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="FORM_RE_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" association="FORM_AS_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" type="F_RECHNUNGSPRUEFSCHRITT" visibility="private" aggregation="none" isNavigable="false" />
-          <memberEnd xmi:idref="FORM_RE_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" />
-        </packagedElement>
       </packagedElement>
-      <packagedElement xmi:type="uml:Package" xmi:id="COMPLIANCE_KMU_ENTITIES_PACKAGE" name="ComplianceKMU_Entities">
+      <packagedElement xmi:type="uml:Package" xmi:id="COMPLIANCEKMU_ENTITIES_PACKAGE" name="ComplianceKMU_Entities">
         <packagedElement xmi:type="uml:Class" xmi:id="T_COMPLIANCEPROGRAMM" name="ComplianceProgramm" visibility="package">
           <xmi:Extension extender="Bouml">
             <stereotype name="entity" />
@@ -662,277 +476,6 @@
             </xmi:Extension>
           </ownedAttribute>
         </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="T_EINGANGSRECHNUNG" name="Eingangsrechnung" visibility="package">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="entity" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="PK_EINGANGSRECHNUNG" name="ID" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:pk" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_00" name="Name" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_01" name="Lieferant" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_02" name="Rechnungsnummer" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_03" name="Rechnungsdatum" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_04" name="Betrag" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_05" name="Waehrung" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_06" name="EingegangenAm" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_07" name="Status" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" name="anonymous_role_7" visibility="protected" association="TAB_AS_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_RECHNUNGSPRUEFSCHRITT" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_R_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT_LOWER" value="*" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_R_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT_UPPER" value="*" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="-1" />
-              <taggedValue tag="lbDMF:relationship:table" value="Rechnungspruefschritt" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" name="anonymous_role_8" visibility="protected" association="TAB_AS_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_RECHNUNGSFREIGABE" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_R_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE_LOWER" value="*" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_R_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE_UPPER" value="*" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="-1" />
-              <taggedValue tag="lbDMF:relationship:table" value="Rechnungsfreigabe" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" name="anonymous_role_9" visibility="protected" association="TAB_AS_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_COMPLIANCEABWEICHUNG" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_R_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG_LOWER" value="*" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_R_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG_UPPER" value="*" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="-1" />
-              <taggedValue tag="lbDMF:relationship:table" value="ComplianceAbweichung" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_10_EINGANGSRECHNUNG_BELEGREFERENZ" name="anonymous_role_10" visibility="protected" association="TAB_AS_10_EINGANGSRECHNUNG_BELEGREFERENZ" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_BELEGREFERENZ" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_R_10_EINGANGSRECHNUNG_BELEGREFERENZ_LOWER" value="*" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_R_10_EINGANGSRECHNUNG_BELEGREFERENZ_UPPER" value="*" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="-1" />
-              <taggedValue tag="lbDMF:relationship:table" value="Belegreferenz" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
-            </xmi:Extension>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="T_RECHNUNGSPRUEFSCHRITT" name="Rechnungspruefschritt" visibility="package">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="entity" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="PK_RECHNUNGSPRUEFSCHRITT" name="ID" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:pk" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSPRUEFSCHRITT_00" name="Name" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSPRUEFSCHRITT_01" name="Pruefkriterium" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSPRUEFSCHRITT_02" name="Ergebnis" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSPRUEFSCHRITT_03" name="Kommentar" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSPRUEFSCHRITT_04" name="GeprueftVon" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" name="EingangsrechnungId" visibility="protected" association="TAB_AS_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_EINGANGSRECHNUNG" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT_LOWER" value="1" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT_UPPER" value="1" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="" />
-              <taggedValue tag="lbDMF:relationship:table" value="" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" name="anonymous_role_11" visibility="protected" association="TAB_AS_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_COMPLIANCEABWEICHUNG" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_R_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG_LOWER" value="*" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_R_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG_UPPER" value="*" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="-1" />
-              <taggedValue tag="lbDMF:relationship:table" value="ComplianceAbweichung" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_R_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" name="anonymous_role_12" visibility="protected" association="TAB_AS_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_BELEGREFERENZ" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_R_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ_LOWER" value="*" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_R_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ_UPPER" value="*" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="-1" />
-              <taggedValue tag="lbDMF:relationship:table" value="Belegreferenz" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="ID" />
-            </xmi:Extension>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="T_RECHNUNGSFREIGABE" name="Rechnungsfreigabe" visibility="package">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="entity" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="PK_RECHNUNGSFREIGABE" name="ID" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:pk" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSFREIGABE_00" name="Name" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSFREIGABE_01" name="Entscheider" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSFREIGABE_02" name="Entscheidung" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSFREIGABE_03" name="EntschiedenAm" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSFREIGABE_04" name="Begruendung" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" name="EingangsrechnungId" visibility="protected" association="TAB_AS_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_EINGANGSRECHNUNG" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE_LOWER" value="1" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE_UPPER" value="1" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="" />
-              <taggedValue tag="lbDMF:relationship:table" value="" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="" />
-            </xmi:Extension>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="T_COMPLIANCEABWEICHUNG" name="ComplianceAbweichung" visibility="package">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="entity" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="PK_COMPLIANCEABWEICHUNG" name="ID" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:pk" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCEABWEICHUNG_00" name="Name" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCEABWEICHUNG_01" name="Beschreibung" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCEABWEICHUNG_02" name="Schweregrad" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCEABWEICHUNG_03" name="Ursache" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCEABWEICHUNG_04" name="Bearbeitungsstatus" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" name="EingangsrechnungId" visibility="protected" association="TAB_AS_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_EINGANGSRECHNUNG" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG_LOWER" value="1" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG_UPPER" value="1" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="" />
-              <taggedValue tag="lbDMF:relationship:table" value="" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" name="RechnungspruefschrittId" visibility="protected" association="TAB_AS_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_RECHNUNGSPRUEFSCHRITT" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG_LOWER" value="1" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG_UPPER" value="1" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="" />
-              <taggedValue tag="lbDMF:relationship:table" value="" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="" />
-            </xmi:Extension>
-          </ownedAttribute>
-        </packagedElement>
-        <packagedElement xmi:type="uml:Class" xmi:id="T_BELEGREFERENZ" name="Belegreferenz" visibility="package">
-          <xmi:Extension extender="Bouml">
-            <stereotype name="entity" />
-          </xmi:Extension>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="PK_BELEGREFERENZ" name="ID" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:pk" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_BELEGREFERENZ_00" name="Name" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_BELEGREFERENZ_01" name="Belegart" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_BELEGREFERENZ_02" name="SpeicherortOderReferenz" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_BELEGREFERENZ_03" name="ErfasstAm" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TA_BELEGREFERENZ_04" name="Vertraulichkeit" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_10_EINGANGSRECHNUNG_BELEGREFERENZ" name="EingangsrechnungId" visibility="protected" association="TAB_AS_10_EINGANGSRECHNUNG_BELEGREFERENZ" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_EINGANGSRECHNUNG" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_10_EINGANGSRECHNUNG_BELEGREFERENZ_LOWER" value="1" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_10_EINGANGSRECHNUNG_BELEGREFERENZ_UPPER" value="1" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="" />
-              <taggedValue tag="lbDMF:relationship:table" value="" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="" />
-            </xmi:Extension>
-          </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" name="RechnungspruefschrittId" visibility="protected" association="TAB_AS_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" aggregation="none">
-            <type xmi:type="uml:Class" xmi:idref="T_RECHNUNGSPRUEFSCHRITT" />
-            <lowerValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ_LOWER" value="1" />
-            <upperValue xmi:type="uml:LiteralString" xmi:id="TAB_FK_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ_UPPER" value="1" />
-            <xmi:Extension extender="Bouml">
-              <stereotype name="lbDMF:relationship" />
-              <taggedValue tag="lbDMF:relationship:order" value="" />
-              <taggedValue tag="lbDMF:relationship:table" value="" />
-              <taggedValue tag="lbDMF:relationship:sourcecolumn" value="" />
-            </xmi:Extension>
-          </ownedAttribute>
-        </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" visibility="protected">
           <memberEnd xmi:idref="TAB_R_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" />
           <memberEnd xmi:idref="TAB_FK_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" />
@@ -957,30 +500,6 @@
           <memberEnd xmi:idref="TAB_R_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" />
           <memberEnd xmi:idref="TAB_FK_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" />
         </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" visibility="protected">
-          <memberEnd xmi:idref="TAB_R_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" />
-          <memberEnd xmi:idref="TAB_FK_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" visibility="protected">
-          <memberEnd xmi:idref="TAB_R_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" />
-          <memberEnd xmi:idref="TAB_FK_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" visibility="protected">
-          <memberEnd xmi:idref="TAB_R_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" />
-          <memberEnd xmi:idref="TAB_FK_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_10_EINGANGSRECHNUNG_BELEGREFERENZ" visibility="protected">
-          <memberEnd xmi:idref="TAB_R_10_EINGANGSRECHNUNG_BELEGREFERENZ" />
-          <memberEnd xmi:idref="TAB_FK_10_EINGANGSRECHNUNG_BELEGREFERENZ" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" visibility="protected">
-          <memberEnd xmi:idref="TAB_R_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" />
-          <memberEnd xmi:idref="TAB_FK_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" />
-        </packagedElement>
-        <packagedElement xmi:type="uml:Association" xmi:id="TAB_AS_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" visibility="protected">
-          <memberEnd xmi:idref="TAB_R_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" />
-          <memberEnd xmi:idref="TAB_FK_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" />
-        </packagedElement>
       </packagedElement>
     </packagedElement>
     <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_COMPLIANCEPROGRAMM_ENTITY" client="F_COMPLIANCEPROGRAMM" supplier="T_COMPLIANCEPROGRAMM" />
@@ -988,11 +507,6 @@
     <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_UMSETZUNGSMASSNAHME_ENTITY" client="F_UMSETZUNGSMASSNAHME" supplier="T_UMSETZUNGSMASSNAHME" />
     <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_COMPLIANCERISIKO_ENTITY" client="F_COMPLIANCERISIKO" supplier="T_COMPLIANCERISIKO" />
     <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_COMPLIANCENACHWEIS_ENTITY" client="F_COMPLIANCENACHWEIS" supplier="T_COMPLIANCENACHWEIS" />
-    <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_EINGANGSRECHNUNG_ENTITY" client="F_EINGANGSRECHNUNG" supplier="T_EINGANGSRECHNUNG" />
-    <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_RECHNUNGSPRUEFSCHRITT_ENTITY" client="F_RECHNUNGSPRUEFSCHRITT" supplier="T_RECHNUNGSPRUEFSCHRITT" />
-    <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_RECHNUNGSFREIGABE_ENTITY" client="F_RECHNUNGSFREIGABE" supplier="T_RECHNUNGSFREIGABE" />
-    <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_COMPLIANCEABWEICHUNG_ENTITY" client="F_COMPLIANCEABWEICHUNG" supplier="T_COMPLIANCEABWEICHUNG" />
-    <packagedElement xmi:type="uml:Dependency" xmi:id="DEP_FORM_BELEGREFERENZ_ENTITY" client="F_BELEGREFERENZ" supplier="T_BELEGREFERENZ" />
     <packagedElement xmi:type="uml:Profile" xmi:id="COMPLIANCE_KMU_LBDMF_PROFILE" name="lbDMF" metamodelReference="ITREV_LBDMF_METAMODEL_IMPORT">
       <xmi:Extension extender="Bouml">
         <stereotype name="profile" />
@@ -1103,21 +617,6 @@
   <lbDMF:form xmi:id="ST_FORM_COMPLIANCENACHWEIS" toolbarimagefile="" base_Element="F_COMPLIANCENACHWEIS" />
   <lbDMF:entity xmi:id="ST_ENTITY_COMPLIANCENACHWEIS" base_Element="T_COMPLIANCENACHWEIS" />
   <lbDMF:pk xmi:id="ST_PK_COMPLIANCENACHWEIS" base_Element="PK_COMPLIANCENACHWEIS" />
-  <lbDMF:form xmi:id="ST_FORM_EINGANGSRECHNUNG" toolbarimagefile="" base_Element="F_EINGANGSRECHNUNG" />
-  <lbDMF:entity xmi:id="ST_ENTITY_EINGANGSRECHNUNG" base_Element="T_EINGANGSRECHNUNG" />
-  <lbDMF:pk xmi:id="ST_PK_EINGANGSRECHNUNG" base_Element="PK_EINGANGSRECHNUNG" />
-  <lbDMF:form xmi:id="ST_FORM_RECHNUNGSPRUEFSCHRITT" toolbarimagefile="" base_Element="F_RECHNUNGSPRUEFSCHRITT" />
-  <lbDMF:entity xmi:id="ST_ENTITY_RECHNUNGSPRUEFSCHRITT" base_Element="T_RECHNUNGSPRUEFSCHRITT" />
-  <lbDMF:pk xmi:id="ST_PK_RECHNUNGSPRUEFSCHRITT" base_Element="PK_RECHNUNGSPRUEFSCHRITT" />
-  <lbDMF:form xmi:id="ST_FORM_RECHNUNGSFREIGABE" toolbarimagefile="" base_Element="F_RECHNUNGSFREIGABE" />
-  <lbDMF:entity xmi:id="ST_ENTITY_RECHNUNGSFREIGABE" base_Element="T_RECHNUNGSFREIGABE" />
-  <lbDMF:pk xmi:id="ST_PK_RECHNUNGSFREIGABE" base_Element="PK_RECHNUNGSFREIGABE" />
-  <lbDMF:form xmi:id="ST_FORM_COMPLIANCEABWEICHUNG" toolbarimagefile="" base_Element="F_COMPLIANCEABWEICHUNG" />
-  <lbDMF:entity xmi:id="ST_ENTITY_COMPLIANCEABWEICHUNG" base_Element="T_COMPLIANCEABWEICHUNG" />
-  <lbDMF:pk xmi:id="ST_PK_COMPLIANCEABWEICHUNG" base_Element="PK_COMPLIANCEABWEICHUNG" />
-  <lbDMF:form xmi:id="ST_FORM_BELEGREFERENZ" toolbarimagefile="" base_Element="F_BELEGREFERENZ" />
-  <lbDMF:entity xmi:id="ST_ENTITY_BELEGREFERENZ" base_Element="T_BELEGREFERENZ" />
-  <lbDMF:pk xmi:id="ST_PK_BELEGREFERENZ" base_Element="PK_BELEGREFERENZ" />
   <lbDMF:masterdetail_action xmi:id="ST_MASTERDETAIL_01" sourcecolumn="Name" base_Element="FORM_R_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" />
   <lbDMF:relationship xmi:id="ST_RELATIONSHIP_01_R" order="-1" table="ComplianceAnforderung" sourcecolumn="ID" base_Element="TAB_R_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" />
   <lbDMF:relationship xmi:id="ST_RELATIONSHIP_01_FK" order="" table="" sourcecolumn="" base_Element="TAB_FK_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" />
@@ -1136,22 +635,4 @@
   <lbDMF:masterdetail_action xmi:id="ST_MASTERDETAIL_06" sourcecolumn="Name" base_Element="FORM_R_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" />
   <lbDMF:relationship xmi:id="ST_RELATIONSHIP_06_R" order="-1" table="ComplianceNachweis" sourcecolumn="ID" base_Element="TAB_R_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" />
   <lbDMF:relationship xmi:id="ST_RELATIONSHIP_06_FK" order="" table="" sourcecolumn="" base_Element="TAB_FK_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" />
-  <lbDMF:masterdetail_action xmi:id="ST_MASTERDETAIL_07" sourcecolumn="Name" base_Element="FORM_R_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_07_R" order="-1" table="Rechnungspruefschritt" sourcecolumn="ID" base_Element="TAB_R_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_07_FK" order="" table="" sourcecolumn="" base_Element="TAB_FK_07_EINGANGSRECHNUNG_RECHNUNGSPRUEFSCHRITT" />
-  <lbDMF:masterdetail_action xmi:id="ST_MASTERDETAIL_08" sourcecolumn="Name" base_Element="FORM_R_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_08_R" order="-1" table="Rechnungsfreigabe" sourcecolumn="ID" base_Element="TAB_R_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_08_FK" order="" table="" sourcecolumn="" base_Element="TAB_FK_08_EINGANGSRECHNUNG_RECHNUNGSFREIGABE" />
-  <lbDMF:masterdetail_action xmi:id="ST_MASTERDETAIL_09" sourcecolumn="Name" base_Element="FORM_R_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_09_R" order="-1" table="ComplianceAbweichung" sourcecolumn="ID" base_Element="TAB_R_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_09_FK" order="" table="" sourcecolumn="" base_Element="TAB_FK_09_EINGANGSRECHNUNG_COMPLIANCEABWEICHUNG" />
-  <lbDMF:masterdetail_action xmi:id="ST_MASTERDETAIL_10" sourcecolumn="Name" base_Element="FORM_R_10_EINGANGSRECHNUNG_BELEGREFERENZ" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_10_R" order="-1" table="Belegreferenz" sourcecolumn="ID" base_Element="TAB_R_10_EINGANGSRECHNUNG_BELEGREFERENZ" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_10_FK" order="" table="" sourcecolumn="" base_Element="TAB_FK_10_EINGANGSRECHNUNG_BELEGREFERENZ" />
-  <lbDMF:masterdetail_action xmi:id="ST_MASTERDETAIL_11" sourcecolumn="Name" base_Element="FORM_R_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_11_R" order="-1" table="ComplianceAbweichung" sourcecolumn="ID" base_Element="TAB_R_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_11_FK" order="" table="" sourcecolumn="" base_Element="TAB_FK_11_RECHNUNGSPRUEFSCHRITT_COMPLIANCEABWEICHUNG" />
-  <lbDMF:masterdetail_action xmi:id="ST_MASTERDETAIL_12" sourcecolumn="Name" base_Element="FORM_R_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_12_R" order="-1" table="Belegreferenz" sourcecolumn="ID" base_Element="TAB_R_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" />
-  <lbDMF:relationship xmi:id="ST_RELATIONSHIP_12_FK" order="" table="" sourcecolumn="" base_Element="TAB_FK_12_RECHNUNGSPRUEFSCHRITT_BELEGREFERENZ" />
 </xmi:XMI>
