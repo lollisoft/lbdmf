@@ -1259,9 +1259,15 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_DBForeignKeys* fkeys) {
 
 		*query = "select id, pkcatalog, pkschema, pktable, pkcolumn, fkcatalog, fkschema, fktable, fkcolumn, ";
 		*query += "keysequence, updaterule, deleterule, dbtableid from dbforeignkey ";
+// Write all. The XSLT handles filtering because the outer passed application id into the XML model.
+// It also might be that not only one application will be created in future. The creation fully depends
+// on the model user what he wants to do. It might be an additional application
+// (not an application but a separate module).
+/*
 		*query += "where dbtableid IN (select id from dbtable where anwendungenid = ";
 		*query += currentApplicationId->charrep();
 		*query += ")";
+*/
 
 		if (q->query(query->charrep()) != ERR_NONE) {
 			_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_
@@ -1424,9 +1430,15 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_DBPrimaryKeys* pkeys) {
 
 		*query = "select id, tablecatalog, tableschema, tablename, columnname, columnname2, keysequence, ";
 		*query += "dbtableid from dbprimarykey ";
+// Write all. The XSLT handles filtering because the outer passed application id into the XML model.
+// It also might be that not only one application will be created in future. The creation fully depends
+// on the model user what he wants to do. It might be an additional application
+// (not an application but a separate module).
+/*
 		*query += "where dbtableid IN (select id from dbtable where anwendungenid = ";
 		*query += currentApplicationId->charrep();
 		*query += ")";
+*/
 
 		if (q->query(query->charrep()) != ERR_NONE) {
 			_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_
@@ -1554,9 +1566,14 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_DBTables* tables) {
 
 		*query = "select id, catalogname, schemaname, tablename, tabletype, tableremarks, anwendungenid ";
 		*query += "from dbtable ";
+// Write all. The XSLT handles filtering because the outer passed application id into the XML model.
+// It also might be that not only one application will be created in future. The creation fully depends
+// on the model user what he wants to do. It might be an additional application
+// (not an application but a separate module).
+/*
 		*query += "where anwendungenid = ";
 		*query += currentApplicationId->charrep();
-
+*/
 		if (q->query(query->charrep()) != ERR_NONE) {
 			_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_
 			return;
@@ -1671,9 +1688,15 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_DBColumns* columns) {
 
 		*query = "select id, columnname, columnremarks, typename, columnsize, nullable, tablename, dbtableid ";
 		*query += "from dbcolumn ";
+// Write all. The XSLT handles filtering because the outer passed application id into the XML model.
+// It also might be that not only one application will be created in future. The creation fully depends
+// on the model user what he wants to do. It might be an additional application
+// (not an application but a separate module).
+/*
 		*query += "where dbtableid IN (select id from dbtable where anwendungenid = ";
 		*query += currentApplicationId->charrep();
 		*query += ")";
+*/
 
 		if (q->query(query->charrep()) != ERR_NONE) {
 			_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_
@@ -1893,9 +1916,15 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_DBTableParameter* dbtableparam
 	currentApplicationId->setData(_currentApplicationId);
 
 	*query = "select id, parametername, parametervalue, dbtableid from dbtableparameter ";
-	*query += "where dbtableid IN (select id from dbtable where anwendungenid = ";
-	*query += currentApplicationId->charrep();
-	*query += ")";
+// Write all. The XSLT handles filtering because the outer passed application id into the XML model.
+// It also might be that not only one application will be created in future. The creation fully depends
+// on the model user what he wants to do. It might be an additional application
+// (not an application but a separate module).
+/*
+		*query += "where dbtableid IN (select id from dbtable where anwendungenid = ";
+		*query += currentApplicationId->charrep();
+		*query += ")";
+*/
 
 	if (q->query(query->charrep()) != ERR_NONE) {
 		_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_
@@ -1950,10 +1979,16 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_DBColumnParameter* dbcolumnpar
 	currentApplicationId->setData(_currentApplicationId);
 
 	*query = "select id, parametername, parametervalue, dbcolumnid from dbcolumnparameter ";
+// Write all. The XSLT handles filtering because the outer passed application id into the XML model.
+// It also might be that not only one application will be created in future. The creation fully depends
+// on the model user what he wants to do. It might be an additional application
+// (not an application but a separate module).
+/*
 	*query += "where dbcolumnid IN (select ID from dbcolumn where dbtableid IN ";
 	*query += "(select ID from dbtable where anwendungenid = ";
 	*query += currentApplicationId->charrep();
 	*query += "))";
+*/
 
 	if (q->query(query->charrep()) != ERR_NONE) {
 		_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_
@@ -2008,12 +2043,18 @@ void LB_STDCALL lbDatabaseInputStream::visit(lb_I_FormularFieldParameter* formul
 	currentApplicationId->setData(_currentApplicationId);
 
 	*query = "select id, parametername, parametervalue, formularfieldid from formularfieldparameter ";
+	*query = "select id, parametername, parametervalue, dbtableid from dbtableparameter ";
+// Write all. The XSLT handles filtering because the outer passed application id into the XML model.
+// It also might be that not only one application will be created in future. The creation fully depends
+// on the model user what he wants to do. It might be an additional application
+// (not an application but a separate module).
+/*
 	*query += "where formularfieldid IN (select ID from formularfield where formularid IN ";
 	*query += "(select ID from formularfield where formularid IN ";
 	*query += "(select ID from formular where anwendungenid = ";
 	*query += currentApplicationId->charrep();
 	*query += ")))";
-
+*/
 	if (q->query(query->charrep()) != ERR_NONE) {
 		_LOG << "Error: Access to foreignkey table failed. Read foreign keys would be skipped." LOG_
 		return;
