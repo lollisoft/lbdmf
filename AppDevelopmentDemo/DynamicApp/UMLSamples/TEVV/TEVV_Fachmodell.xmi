@@ -7,12 +7,12 @@
     </profileApplication>
     <packagedElement xmi:type="uml:Package" xmi:id="TEVV_PACKAGE" name="TEVV">
       <xmi:Extension extender="Bouml">
-        <taggedValue tag="ProductVersion" value="1.0.0.0" />
-        <taggedValue tag="LoggingNamespaceName" value="TEVV" />
-        <taggedValue tag="DataStoreBaseAddress" value="" />
+        <taggedValue tag="ProductVersion" value="1.0.1.0" />
+        <taggedValue tag="LoggingNamespaceName" value="Lollisoft" />
+        <taggedValue tag="DataStoreBaseAddress" value="net.tcp://localhost:49381" />
         <taggedValue tag="LoggingStrategy" value="client" />
         <taggedValue tag="UpgradeCode" value="5517FA53-3DBA-4BCD-8FEE-181CE1BD0969" />
-        <taggedValue tag="StsBaseAddress" value="" />
+        <taggedValue tag="StsBaseAddress" value="net.tcp://localhost:8000" />
         <taggedValue tag="ProductCode" value="62E903D6-48F3-42A0-8C10-9E5B17346411" />
         <taggedValue tag="LoggingImplementation" value="client" />
       </xmi:Extension>

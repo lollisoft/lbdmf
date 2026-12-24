@@ -40,7 +40,8 @@ Diese Regeln halten die beim IT-Revision-Fachmodell verwendeten lbDMF-Konvention
 - Anwendungsspezifische Package Properties liegen als `xmi:Extension extender="Bouml"` direkt im Package der Anwendung. Property-Namen und -Struktur am vorhandenen Demo-XMI ausrichten.
 - `ProductCode` und `UpgradeCode` sind für WiX erforderlich. Bei jedem neuen Modell zwei individuell erzeugte, voneinander verschiedene GUIDs verwenden; keine Werte aus einem anderen Projekt übernehmen.
 - Ein neues Modell startet mit `ProductVersion` `1.0.0.0`. Vor jedem Commit, der das XMI ändert, die vierteilige Produktversion erhöhen und die Änderung mit committen.
-- Weitere Package Properties wie Logging- und Service-Endpunkte gemäß Projektbedarf setzen. Keine Demo-Endpunkte unbesehen übernehmen; unbekannte projektspezifische Werte als offen kennzeichnen und vor dem Einsatz konfigurieren.
+- Logging-Package-Properties gemäß Referenz-XMI übernehmen; im Referenzmodell sind `LoggingNamespaceName="Lollisoft"`, `LoggingStrategy="client"` und `LoggingImplementation="client"`.
+- Service-Endpunkte aus dem Muster mit denselben `net.tcp`-Ports übernehmen, aber den Host auf `localhost` setzen (im Referenzmodell `DataStoreBaseAddress` Port `49381`, `StsBaseAddress` Port `8000`). In einer Beispiel-XMI keine externen Demo-Hosts verwenden.
 
 ## Prüfung vor der Weitergabe
 
