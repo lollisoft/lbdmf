@@ -4,6 +4,7 @@ Diese Regeln halten die beim IT-Revision-Fachmodell verwendeten lbDMF-Konvention
 
 ## Formulare und Tabellen
 
+- Das Package, das die Form-Klassen enthält, heißt wie die Anwendung selbst (zum Beispiel `TEVV`), nicht mit einem Zusatz wie `_Forms`. Der Dateiname der XMI-Datei darf weiterhin einen beschreibenden Zusatz wie `_Fachmodell` enthalten.
 - Eine Formular-Klasse trägt in der BoUML-Erweiterung das Stereotyp `lbDMF:form`.
 - Die zugehörige Tabellenklasse trägt das Stereotyp `entity`.
 - Formular und Tabelle haben exakt denselben Klassennamen.
