@@ -35,14 +35,22 @@ Diese Regeln halten die beim IT-Revision-Fachmodell verwendeten lbDMF-Konvention
 - Jede top-level Stereotyp-Anwendung referenziert das Modellelement mit `base_Element`. Diese ID muss existieren. IDs dürfen im gesamten XMI nicht doppelt vorkommen.
 - Entity-, Form-, PK- und Relationship-Anwendungen werden in den Beispielen sowohl als BoUML-Extension am Element als auch als top-level `lbDMF:`-Element serialisiert. Beide Darstellungen müssen zusammenpassen.
 
+## Package Properties und Versionierung
+
+- Anwendungsspezifische Package Properties liegen als `xmi:Extension extender="Bouml"` direkt im Package der Anwendung. Property-Namen und -Struktur am vorhandenen Demo-XMI ausrichten.
+- `ProductCode` und `UpgradeCode` sind für WiX erforderlich. Bei jedem neuen Modell zwei individuell erzeugte, voneinander verschiedene GUIDs verwenden; keine Werte aus einem anderen Projekt übernehmen.
+- Ein neues Modell startet mit `ProductVersion` `1.0.0.0`. Vor jedem Commit, der das XMI ändert, die vierteilige Produktversion erhöhen und die Änderung mit committen.
+- Weitere Package Properties wie Logging- und Service-Endpunkte gemäß Projektbedarf setzen. Keine Demo-Endpunkte unbesehen übernehmen; unbekannte projektspezifische Werte als offen kennzeichnen und vor dem Einsatz konfigurieren.
+
 ## Prüfung vor der Weitergabe
 
 1. XML/XMI parsen und auf eindeutige `xmi:id`-Werte prüfen.
 2. Alle `xmi:idref`- und `base_Element`-Referenzen auflösen.
 3. Für jede Formularbeziehung prüfen: Zielklasse, Eigenschaftsname und Association-Name stimmen überein; `masterdetail_action` ist auf Eigenschaft und als top-level Anwendung vorhanden; Multiplizitäten fehlen.
 4. Für jede Tabellenbeziehung prüfen: beide Enden tragen `relationship`; das Fremdschlüssel-Ende ist `1` und konkret benannt; das Gegenende ist `*` und `anonymous_role_N`; kein Ende ist navigierbar.
-5. Das Modell in BoUML importieren und die Darstellung der Beziehungen kontrollieren.
-6. Anschließend die konkrete Anwendung bzw. den lbDMF-Import/-Generator prüfen. Ein parsebares XMI oder erfolgreicher BoUML-Import belegt allein noch nicht, dass die Anwendung alle Metadaten wie erwartet verarbeitet.
+5. Package Properties gegen das Demo-XMI vergleichen; sicherstellen, dass Product-/Upgrade-GUIDs projektindividuell sind und die Produktversion vor einem Commit aktualisiert wurde.
+6. Das Modell in BoUML importieren und die Darstellung der Beziehungen kontrollieren.
+7. Anschließend die konkrete Anwendung bzw. den lbDMF-Import/-Generator prüfen. Ein parsebares XMI oder erfolgreicher BoUML-Import belegt allein noch nicht, dass die Anwendung alle Metadaten wie erwartet verarbeitet.
 
 ## Status des IT-Revision-Beispiels
 
