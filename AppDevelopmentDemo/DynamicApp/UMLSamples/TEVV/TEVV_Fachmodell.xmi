@@ -7,7 +7,7 @@
     </profileApplication>
     <packagedElement xmi:type="uml:Package" xmi:id="TEVV_PACKAGE" name="TEVV">
       <xmi:Extension extender="Bouml">
-        <taggedValue tag="ProductVersion" value="1.0.2.0" />
+        <taggedValue tag="ProductVersion" value="1.0.3.0" />
         <taggedValue tag="LoggingNamespaceName" value="Lollisoft" />
         <taggedValue tag="DataStoreBaseAddress" value="net.tcp://localhost:49381" />
         <taggedValue tag="LoggingStrategy" value="client" />
@@ -225,7 +225,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_TESTRUN_1" name="Ausfuehrungsdatum" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="TEVV_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_TESTRUN_2" name="Ausfuehrender" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -381,7 +381,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_ACTION_3" name="Faelligkeitsdatum" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="TEVV_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_ACTION_4" name="Wirksamkeitspruefung" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -402,7 +402,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RELEASE_3" name="Entscheidungsdatum" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="TEVV_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RELEASE_4" name="Auflagen" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -796,7 +796,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_TESTRUN_1" name="Ausfuehrungsdatum" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="TEVV_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_TESTRUN_2" name="Ausfuehrender" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -1072,7 +1072,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_ACTION_3" name="Faelligkeitsdatum" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="TEVV_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_ACTION_4" name="Wirksamkeitspruefung" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -1109,7 +1109,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RELEASE_3" name="Entscheidungsdatum" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="TEVV_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RELEASE_4" name="Auflagen" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -1418,6 +1418,7 @@
       <packagedElement xmi:type="uml:Extension" xmi:id="ITREV_RELATIONSHIP_EXTENSION" name="A_Element_relationship" memberEnd="ITREV_RELATIONSHIP_BASE_ELEMENT">
         <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="ITREV_RELATIONSHIP_EXTENSION_END" name="extension_relationship" type="ITREV_RELATIONSHIP_BASE_ELEMENT" aggregation="composite" />
       </packagedElement>
+      <packagedElement xmi:type="uml:DataType" xmi:id="TEVV_DATATYPE_DATETIME" name="datetime" />
     </packagedElement>
   </uml:Model>
   <lbDMF:form xmi:id="ST_FORM_PROGRAMM" toolbarimagefile="" base_Element="F_PROGRAMM" />

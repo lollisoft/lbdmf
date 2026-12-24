@@ -7,7 +7,7 @@
     </profileApplication>
     <packagedElement xmi:type="uml:Package" xmi:id="EINGANGSRECHNUNGSPRUEFUNG_PACKAGE" name="Eingangsrechnungspruefung">
       <xmi:Extension extender="Bouml">
-        <taggedValue tag="ProductVersion" value="1.0.0.0" />
+        <taggedValue tag="ProductVersion" value="1.0.1.0" />
         <taggedValue tag="LoggingNamespaceName" value="Lollisoft" />
         <taggedValue tag="DataStoreBaseAddress" value="net.tcp://localhost:49381" />
         <taggedValue tag="LoggingStrategy" value="client" />
@@ -32,16 +32,16 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_03" name="Rechnungsdatum" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_04" name="Betrag" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DOUBLE" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_05" name="Waehrung" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_06" name="EingegangenAm" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_EINGANGSRECHNUNG_07" name="Status" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -125,7 +125,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSFREIGABE_03" name="EntschiedenAm" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_RECHNUNGSFREIGABE_04" name="Begruendung" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -167,7 +167,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_BELEGREFERENZ_03" name="ErfasstAm" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_BELEGREFERENZ_04" name="Vertraulichkeit" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -225,16 +225,16 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_03" name="Rechnungsdatum" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_04" name="Betrag" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DOUBLE" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_05" name="Waehrung" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_06" name="EingegangenAm" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_EINGANGSRECHNUNG_07" name="Status" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -363,7 +363,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSFREIGABE_03" name="EntschiedenAm" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_RECHNUNGSFREIGABE_04" name="Begruendung" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -448,7 +448,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_BELEGREFERENZ_03" name="ErfasstAm" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="EINGANGSRECHNUNG_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_BELEGREFERENZ_04" name="Vertraulichkeit" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -601,6 +601,8 @@
         <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="ITREV_RELATIONSHIP_EXTENSION_END" name="extension_relationship" type="ITREV_RELATIONSHIP_BASE_ELEMENT" aggregation="composite" />
       </packagedElement>
     </packagedElement>
+    <packagedElement xmi:type="uml:DataType" xmi:id="EINGANGSRECHNUNG_DATATYPE_DATETIME" name="datetime" />
+    <packagedElement xmi:type="uml:DataType" xmi:id="EINGANGSRECHNUNG_DATATYPE_DOUBLE" name="double" />
   </uml:Model>
   <lbDMF:form xmi:id="ST_FORM_EINGANGSRECHNUNG" toolbarimagefile="" base_Element="F_EINGANGSRECHNUNG" />
   <lbDMF:entity xmi:id="ST_ENTITY_EINGANGSRECHNUNG" base_Element="T_EINGANGSRECHNUNG" />

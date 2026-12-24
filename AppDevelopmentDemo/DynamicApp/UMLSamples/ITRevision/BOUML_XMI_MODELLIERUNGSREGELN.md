@@ -44,6 +44,14 @@ Diese Regeln halten die beim IT-Revision-Fachmodell verwendeten lbDMF-Konvention
 - Logging-Package-Properties gemäß Referenz-XMI übernehmen; im Referenzmodell sind `LoggingNamespaceName="Lollisoft"`, `LoggingStrategy="client"` und `LoggingImplementation="client"`.
 - Service-Endpunkte aus dem Muster mit denselben `net.tcp`-Ports übernehmen, aber den Host auf `localhost` setzen (im Referenzmodell `DataStoreBaseAddress` Port `49381`, `StsBaseAddress` Port `8000`). In einer Beispiel-XMI keine externen Demo-Hosts verwenden.
 
+## Datentypen
+
+- Für `String`, `Integer` und `Boolean` können die UML-PrimitiveType-Referenzen aus dem UML-2.1-Namespace verwendet werden.
+- Für anwendungsspezifische Typnamen vorhandene UML-`DataType`-Elemente im Modell definieren und Attribute über `<type xmi:type="uml:Class" xmi:idref="ID_DES_DATATYPES" />` referenzieren. Die Schreibweise des Datentyps muss dem vom lbDMF-XSLT erwarteten Namen entsprechen.
+- Im Referenz- und Beispielbestand sind unter anderem `string`, `bigstring`, `int`, `datetime`, `double`, `date`, `float`, `bool` und `richtext` belegt. Der SQLite-Schema-Generator bildet `datetime` auf `DATETIME` und `double` auf `DOUBLE` ab.
+- Kalenderdaten und Zeitstempel als `datetime` modellieren, wenn sie sortier- oder filterbar sein sollen; Freitext-Zeiträume bleiben Text. Numerische Felder wie Rechnungsbeträge nicht als `String` modellieren.
+- Wenn ein Feld sowohl im Formular als auch in der Entity vorkommt, müssen beide Attribute denselben Datentyp referenzieren.
+
 ## Prüfung vor der Weitergabe
 
 1. XML/XMI parsen und auf eindeutige `xmi:id`-Werte prüfen.

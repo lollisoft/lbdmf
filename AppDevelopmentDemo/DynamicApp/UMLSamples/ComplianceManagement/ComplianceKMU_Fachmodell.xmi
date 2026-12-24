@@ -7,7 +7,7 @@
     </profileApplication>
     <packagedElement xmi:type="uml:Package" xmi:id="COMPLIANCEKMU_PACKAGE" name="ComplianceKMU">
       <xmi:Extension extender="Bouml">
-        <taggedValue tag="ProductVersion" value="1.0.1.0" />
+        <taggedValue tag="ProductVersion" value="1.0.2.0" />
         <taggedValue tag="LoggingNamespaceName" value="Lollisoft" />
         <taggedValue tag="DataStoreBaseAddress" value="net.tcp://localhost:49381" />
         <taggedValue tag="LoggingStrategy" value="client" />
@@ -35,7 +35,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCEPROGRAMM_04" name="Startdatum" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCEPROGRAMM_05" name="Status" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -83,7 +83,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCEANFORDERUNG_05" name="Pruefdatum" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FORM_R_04_COMPLIANCEANFORDERUNG_UMSETZUNGSMASSNAHME" name="Umsetzungsmassnahme" visibility="protected" association="FORM_AS_04_COMPLIANCEANFORDERUNG_UMSETZUNGSMASSNAHME" aggregation="none">
             <type xmi:type="uml:Class" xmi:idref="F_UMSETZUNGSMASSNAHME" />
@@ -108,7 +108,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_UMSETZUNGSMASSNAHME_03" name="FaelligAm" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_UMSETZUNGSMASSNAHME_04" name="Prioritaet" visibility="private">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
@@ -167,10 +167,10 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCENACHWEIS_03" name="ErfasstAm" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="FA_COMPLIANCENACHWEIS_04" name="GueltigBis" visibility="private">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="FORM_AS_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" name="ComplianceAnforderung" visibility="protected">
@@ -228,7 +228,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCEPROGRAMM_04" name="Startdatum" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCEPROGRAMM_05" name="Status" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
@@ -293,7 +293,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCEANFORDERUNG_05" name="Pruefdatum" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" name="ComplianceProgrammId" visibility="protected" association="TAB_AS_01_COMPLIANCEPROGRAMM_COMPLIANCEANFORDERUNG" aggregation="none">
             <type xmi:type="uml:Class" xmi:idref="T_COMPLIANCEPROGRAMM" />
@@ -338,7 +338,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_UMSETZUNGSMASSNAHME_03" name="FaelligAm" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_UMSETZUNGSMASSNAHME_04" name="Prioritaet" visibility="protected">
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#Integer" />
@@ -459,10 +459,10 @@
             <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCENACHWEIS_03" name="ErfasstAm" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TA_COMPLIANCENACHWEIS_04" name="GueltigBis" visibility="protected">
-            <type xmi:type="uml:PrimitiveType" href="http://schema.omg.org/spec/UML/2.1/uml.xml#String" />
+            <type xmi:type="uml:Class" xmi:idref="COMPLIANCE_KMU_DATATYPE_DATETIME" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="TAB_FK_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" name="UmsetzungsmassnahmeId" visibility="protected" association="TAB_AS_06_UMSETZUNGSMASSNAHME_COMPLIANCENACHWEIS" aggregation="none">
             <type xmi:type="uml:Class" xmi:idref="T_UMSETZUNGSMASSNAHME" />
@@ -601,6 +601,7 @@
         <ownedEnd xmi:type="uml:ExtensionEnd" xmi:id="ITREV_RELATIONSHIP_EXTENSION_END" name="extension_relationship" type="ITREV_RELATIONSHIP_BASE_ELEMENT" aggregation="composite" />
       </packagedElement>
     </packagedElement>
+    <packagedElement xmi:type="uml:DataType" xmi:id="COMPLIANCE_KMU_DATATYPE_DATETIME" name="datetime" />
   </uml:Model>
   <lbDMF:form xmi:id="ST_FORM_COMPLIANCEPROGRAMM" toolbarimagefile="" base_Element="F_COMPLIANCEPROGRAMM" />
   <lbDMF:entity xmi:id="ST_ENTITY_COMPLIANCEPROGRAMM" base_Element="T_COMPLIANCEPROGRAMM" />
