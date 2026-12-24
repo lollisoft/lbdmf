@@ -22,6 +22,27 @@ Das maßgebliche Referenzmuster ist `SecondStageModels/lbDMF Manager.xmi`. Im Ve
 
 Die ausführlicheren, für weitere Modelle wiederverwendbaren Regeln stehen in [`../ITRevision/BOUML_XMI_MODELLIERUNGSREGELN.md`](../ITRevision/BOUML_XMI_MODELLIERUNGSREGELN.md).
 
+## Einlernphase und Zeitvergleich
+
+Die folgende Chronologie fasst die Schritte zusammen, in denen die lbDMF-XMI-Konventionen gemeinsam aus Nutzerfeedback, Referenzvergleich und Modellkorrekturen herausgearbeitet und festgehalten wurden. Zeiten sind UTC und stammen von Git-Commits; sie sind **Kalender-Meilensteine**, keine Messung der aktiven Arbeitszeit einer Person.
+
+| Datum/Zeit (UTC) | Schritt |
+| --- | --- |
+| 22.12.2026 16:22:50 | Erstes IT-Revision-XMI erstellt ([Commit](https://github.com/lollisoft/lbdmf/commit/645267c7)). |
+| 22.12.2026 16:41:29 | Form-/Entity-Stereotypen an lbDMF-Konventionen angepasst ([Commit](https://github.com/lollisoft/lbdmf/commit/6dbde9f5)). |
+| 22.12.2026 16:54:11 | Ungerichtete Tabellenbeziehungen `1:N` und Form-zu-Entity-Dependencies umgesetzt ([Commit](https://github.com/lollisoft/lbdmf/commit/afc9bee7)). |
+| 22.12.2026 17:04:14 | Form-Relationen und Stereotypsemantik angepasst ([Commit](https://github.com/lollisoft/lbdmf/commit/90fabd86)). |
+| 22.12.2026 17:16:26–17:42:54 | Mehrere Abgleiche mit dem lbDMF-Manager-Muster; Beziehungsnamen, Multiplizitäten, Fremdschlüssel- und Rollenbenennung präzisiert ([Änderungsschritte](https://github.com/lollisoft/lbdmf/commits/copilot/it-revision-xmi/AppDevelopmentDemo/DynamicApp/UMLSamples/ITRevision/ITRevision_Fachmodell.xmi)). |
+| 22.12.2026 17:48:45 | lbDMF-Profildefinition und Stereotypen in das XMI eingebettet ([Commit](https://github.com/lollisoft/lbdmf/commit/3ec768ae)). |
+| 22.12.2026 18:17:38 | Wiederverwendbare Modellierungsregeln in einer Markdown-Datei dokumentiert ([Commit](https://github.com/lollisoft/lbdmf/commit/f3a365dd)). |
+| 22.12.2026 18:28:00–18:32:35 | TEVV-Beispiel erstellt und Namespace-Präfixe `xmi`, `uml`, `lbDMF` an das Referenzformat angeglichen ([Modell](https://github.com/lollisoft/lbdmf/commits/copilot/it-revision-xmi/AppDevelopmentDemo/DynamicApp/UMLSamples/TEVV/TEVV_Fachmodell.xmi)). |
+
+Vom ersten beobachtbaren XMI-Commit bis zur Namespace-Korrektur des TEVV-Modells vergingen **2 Stunden 9 Minuten 45 Sekunden**. Die späteren TEVV-Anpassungen am 24. Dezember (Package Properties, localhost-Endpunkte und Anwendungsname des Form-Packages) sind nicht in dieses Zeitfenster eingerechnet.
+
+Beim Compliance-Beispiel am 24. Dezember wurden die Regeln wiederverwendet: vom ersten Modellierungs-Prompt um 05:05:34.990 bis zum Commit der getrennten Modelle um 05:19:01 vergingen **13 Minuten 26 Sekunden**; bis zu den Screenshot-Aufnahmen um 05:39:09–05:39:16 insgesamt **33 Minuten 34–41 Sekunden**. Details und Einschränkungen dieses Vergleichs stehen in der [Compliance-Beschreibung](../ComplianceManagement/README.md#zeitvergleich-mit-der-einlernphase).
+
+Diese Werte vergleichen dokumentierte Kalenderfenster, nicht aktive Nettozeiten. Nutzerzeiten außerhalb der protokollierten Chat- und Commit-Meilensteine – insbesondere fachliche Vorbereitung, Warten auf Generierung, SQLite-Anwendung und manuelle Tests – sind nicht als Dauer erfasst und können daher nicht seriös in die Summe eingerechnet werden. Die Einlernphase und die Compliance-Beispiele haben außerdem unterschiedlichen Umfang; die letzteren profitieren von den zuvor etablierten Regeln.
+
 ## Package Properties und Versionsregeln
 
 Die Package Properties orientieren sich an der `Bouml`-Extension der Referenz:
