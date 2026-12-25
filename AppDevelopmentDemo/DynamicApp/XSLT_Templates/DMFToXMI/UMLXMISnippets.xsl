@@ -72,58 +72,51 @@
 <xsl:for-each select="//lbDMF/formularfields/formular[@formularid=$FormularID]">
 <xsl:variable name="FieldName" select="@name"/> 
 <xsl:variable name="TableName" select="$FormName"/>
-
 <xsl:variable name="IsSpecialType" select="//columntypes/columntype[@tablename=$TableName][@name=$FieldName]/@specialcolumn"/>
 <xsl:variable name="SpecialType" select="//columntypes/columntype[@tablename=$TableName][@name=$FieldName]/@controltype"/>
-<xsl:choose>
-	<xsl:when test="@isfk='1'">
-			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+<xsl:choose><xsl:when test="@isfk='1'">			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
 				&lt;type xmi:idref="BOUML_datatype_ForeignKey"/&gt;
 			&lt;/ownedAttribute&gt;
 	</xsl:when>
 	<xsl:otherwise>
 		<xsl:choose>
-			<xsl:when test="@dbtype='Bit'">
-				&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+			<xsl:when test="@dbtype='Bit'">			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
 				&lt;type xmi:idref="BOUML_datatype_Bit"/&gt;
-				&lt;/ownedAttribute&gt;
+			&lt;/ownedAttribute&gt;
 			</xsl:when>
-			<xsl:when test="@dbtype='Float'">
-			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+			<xsl:when test="@dbtype='DateTime'">			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+				&lt;type xmi:idref="BOUML_datatype_Datetime"/&gt;
+			&lt;/ownedAttribute&gt;
+			</xsl:when>
+			<xsl:when test="@dbtype='Float'">			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
 				&lt;type xmi:idref="BOUML_datatype_Float"/&gt;
 			&lt;/ownedAttribute&gt;
 			</xsl:when>
-			<xsl:when test="@dbtype='Integer'">
-			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+			<xsl:when test="@dbtype='Integer'">			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
 				&lt;type xmi:idref="BOUML_datatype_Integer"/&gt;
 			&lt;/ownedAttribute&gt;
 			</xsl:when>
-			<xsl:when test="@dbtype='richtext'">
-			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+			<xsl:when test="@dbtype='richtext'">			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
 				&lt;type xmi:idref="BOUML_datatype_Richtext"/&gt;
 				&lt;xmi:Extension extender="Bouml"&gt;&lt;stereotype name="lbDMF:custombinaryfield"/&gt;&lt;/xmi:Extension&gt;
 			&lt;/ownedAttribute&gt;
 			</xsl:when>
-			<xsl:when test="@dbtype='String'">
-<xsl:choose>
-			<xsl:when test="$IsSpecialType='1' and $SpecialType='toolbarimagefile'">
-			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+			<xsl:when test="@dbtype='String'"><xsl:choose>
+			<xsl:when test="$IsSpecialType='1' and $SpecialType='toolbarimagefile'">			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
 				&lt;type xmi:idref="BOUML_datatype_String"/&gt;
 				&lt;xmi:Extension extender="Bouml"&gt;
 					&lt;stereotype name="lbDMF:toolbarimagefile"/&gt;
 				&lt;/xmi:Extension&gt;
 			&lt;/ownedAttribute&gt;
 			</xsl:when>
-			<xsl:when test="$IsSpecialType='true' and $SpecialType='toolbarimagefile'">
-			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+			<xsl:when test="$IsSpecialType='true' and $SpecialType='toolbarimagefile'">			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
 				&lt;type xmi:idref="BOUML_datatype_String"/&gt;
 				&lt;xmi:Extension extender="Bouml"&gt;
 					&lt;stereotype name="lbDMF:toolbarimagefile"/&gt;
 				&lt;/xmi:Extension&gt;
 			&lt;/ownedAttribute&gt;
 			</xsl:when>
-	<xsl:otherwise>
-			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
+	<xsl:otherwise>			&lt;ownedAttribute xmi:type="uml:Property" name="<xsl:value-of select="$FieldName"/>" xmi:id="<xsl:value-of select="$FieldName"/>_<xsl:value-of select="$FormularID"/>_<xsl:value-of select="@ID"/>" visibility="protected"&gt;
 				&lt;type xmi:idref="BOUML_datatype_String"/&gt;
 			&lt;/ownedAttribute&gt;
 	</xsl:otherwise>
